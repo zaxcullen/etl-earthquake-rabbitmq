@@ -1,0 +1,2058 @@
+[
+ {
+  "provinsi": "ACEH",
+  "kabupaten": "KABUPATEN SIMEULUE"
+ },
+ {
+  "provinsi": "ACEH",
+  "kabupaten": "KABUPATEN ACEH SINGKIL"
+ },
+ {
+  "provinsi": "ACEH",
+  "kabupaten": "KABUPATEN ACEH SELATAN"
+ },
+ {
+  "provinsi": "ACEH",
+  "kabupaten": "KABUPATEN ACEH TENGGARA"
+ },
+ {
+  "provinsi": "ACEH",
+  "kabupaten": "KABUPATEN ACEH TIMUR"
+ },
+ {
+  "provinsi": "ACEH",
+  "kabupaten": "KABUPATEN ACEH TENGAH"
+ },
+ {
+  "provinsi": "ACEH",
+  "kabupaten": "KABUPATEN ACEH BARAT"
+ },
+ {
+  "provinsi": "ACEH",
+  "kabupaten": "KABUPATEN ACEH BESAR"
+ },
+ {
+  "provinsi": "ACEH",
+  "kabupaten": "KABUPATEN PIDIE"
+ },
+ {
+  "provinsi": "ACEH",
+  "kabupaten": "KABUPATEN BIREUEN"
+ },
+ {
+  "provinsi": "ACEH",
+  "kabupaten": "KABUPATEN ACEH UTARA"
+ },
+ {
+  "provinsi": "ACEH",
+  "kabupaten": "KABUPATEN ACEH BARAT DAYA"
+ },
+ {
+  "provinsi": "ACEH",
+  "kabupaten": "KABUPATEN GAYO LUES"
+ },
+ {
+  "provinsi": "ACEH",
+  "kabupaten": "KABUPATEN ACEH TAMIANG"
+ },
+ {
+  "provinsi": "ACEH",
+  "kabupaten": "KABUPATEN NAGAN RAYA"
+ },
+ {
+  "provinsi": "ACEH",
+  "kabupaten": "KABUPATEN ACEH JAYA"
+ },
+ {
+  "provinsi": "ACEH",
+  "kabupaten": "KABUPATEN BENER MERIAH"
+ },
+ {
+  "provinsi": "ACEH",
+  "kabupaten": "KABUPATEN PIDIE JAYA"
+ },
+ {
+  "provinsi": "ACEH",
+  "kabupaten": "KOTA BANDA ACEH"
+ },
+ {
+  "provinsi": "ACEH",
+  "kabupaten": "KOTA SABANG"
+ },
+ {
+  "provinsi": "ACEH",
+  "kabupaten": "KOTA LANGSA"
+ },
+ {
+  "provinsi": "ACEH",
+  "kabupaten": "KOTA LHOKSEUMAWE"
+ },
+ {
+  "provinsi": "ACEH",
+  "kabupaten": "KOTA SUBULUSSALAM"
+ },
+ {
+  "provinsi": "SUMATERA UTARA",
+  "kabupaten": "KABUPATEN NIAS"
+ },
+ {
+  "provinsi": "SUMATERA UTARA",
+  "kabupaten": "KABUPATEN MANDAILING NATAL"
+ },
+ {
+  "provinsi": "SUMATERA UTARA",
+  "kabupaten": "KABUPATEN TAPANULI SELATAN"
+ },
+ {
+  "provinsi": "SUMATERA UTARA",
+  "kabupaten": "KABUPATEN TAPANULI TENGAH"
+ },
+ {
+  "provinsi": "SUMATERA UTARA",
+  "kabupaten": "KABUPATEN TAPANULI UTARA"
+ },
+ {
+  "provinsi": "SUMATERA UTARA",
+  "kabupaten": "KABUPATEN TOBA SAMOSIR"
+ },
+ {
+  "provinsi": "SUMATERA UTARA",
+  "kabupaten": "KABUPATEN LABUHAN BATU"
+ },
+ {
+  "provinsi": "SUMATERA UTARA",
+  "kabupaten": "KABUPATEN ASAHAN"
+ },
+ {
+  "provinsi": "SUMATERA UTARA",
+  "kabupaten": "KABUPATEN SIMALUNGUN"
+ },
+ {
+  "provinsi": "SUMATERA UTARA",
+  "kabupaten": "KABUPATEN DAIRI"
+ },
+ {
+  "provinsi": "SUMATERA UTARA",
+  "kabupaten": "KABUPATEN KARO"
+ },
+ {
+  "provinsi": "SUMATERA UTARA",
+  "kabupaten": "KABUPATEN DELI SERDANG"
+ },
+ {
+  "provinsi": "SUMATERA UTARA",
+  "kabupaten": "KABUPATEN LANGKAT"
+ },
+ {
+  "provinsi": "SUMATERA UTARA",
+  "kabupaten": "KABUPATEN NIAS SELATAN"
+ },
+ {
+  "provinsi": "SUMATERA UTARA",
+  "kabupaten": "KABUPATEN HUMBANG HASUNDUTAN"
+ },
+ {
+  "provinsi": "SUMATERA UTARA",
+  "kabupaten": "KABUPATEN PAKPAK BHARAT"
+ },
+ {
+  "provinsi": "SUMATERA UTARA",
+  "kabupaten": "KABUPATEN SAMOSIR"
+ },
+ {
+  "provinsi": "SUMATERA UTARA",
+  "kabupaten": "KABUPATEN SERDANG BEDAGAI"
+ },
+ {
+  "provinsi": "SUMATERA UTARA",
+  "kabupaten": "KABUPATEN BATU BARA"
+ },
+ {
+  "provinsi": "SUMATERA UTARA",
+  "kabupaten": "KABUPATEN PADANG LAWAS UTARA"
+ },
+ {
+  "provinsi": "SUMATERA UTARA",
+  "kabupaten": "KABUPATEN PADANG LAWAS"
+ },
+ {
+  "provinsi": "SUMATERA UTARA",
+  "kabupaten": "KABUPATEN LABUHAN BATU SELATAN"
+ },
+ {
+  "provinsi": "SUMATERA UTARA",
+  "kabupaten": "KABUPATEN LABUHAN BATU UTARA"
+ },
+ {
+  "provinsi": "SUMATERA UTARA",
+  "kabupaten": "KABUPATEN NIAS UTARA"
+ },
+ {
+  "provinsi": "SUMATERA UTARA",
+  "kabupaten": "KABUPATEN NIAS BARAT"
+ },
+ {
+  "provinsi": "SUMATERA UTARA",
+  "kabupaten": "KOTA SIBOLGA"
+ },
+ {
+  "provinsi": "SUMATERA UTARA",
+  "kabupaten": "KOTA TANJUNG BALAI"
+ },
+ {
+  "provinsi": "SUMATERA UTARA",
+  "kabupaten": "KOTA PEMATANG SIANTAR"
+ },
+ {
+  "provinsi": "SUMATERA UTARA",
+  "kabupaten": "KOTA TEBING TINGGI"
+ },
+ {
+  "provinsi": "SUMATERA UTARA",
+  "kabupaten": "KOTA MEDAN"
+ },
+ {
+  "provinsi": "SUMATERA UTARA",
+  "kabupaten": "KOTA BINJAI"
+ },
+ {
+  "provinsi": "SUMATERA UTARA",
+  "kabupaten": "KOTA PADANGSIDIMPUAN"
+ },
+ {
+  "provinsi": "SUMATERA UTARA",
+  "kabupaten": "KOTA GUNUNGSITOLI"
+ },
+ {
+  "provinsi": "SUMATERA BARAT",
+  "kabupaten": "KABUPATEN KEPULAUAN MENTAWAI"
+ },
+ {
+  "provinsi": "SUMATERA BARAT",
+  "kabupaten": "KABUPATEN PESISIR SELATAN"
+ },
+ {
+  "provinsi": "SUMATERA BARAT",
+  "kabupaten": "KABUPATEN SOLOK"
+ },
+ {
+  "provinsi": "SUMATERA BARAT",
+  "kabupaten": "KABUPATEN SIJUNJUNG"
+ },
+ {
+  "provinsi": "SUMATERA BARAT",
+  "kabupaten": "KABUPATEN TANAH DATAR"
+ },
+ {
+  "provinsi": "SUMATERA BARAT",
+  "kabupaten": "KABUPATEN PADANG PARIAMAN"
+ },
+ {
+  "provinsi": "SUMATERA BARAT",
+  "kabupaten": "KABUPATEN AGAM"
+ },
+ {
+  "provinsi": "SUMATERA BARAT",
+  "kabupaten": "KABUPATEN LIMA PULUH KOTA"
+ },
+ {
+  "provinsi": "SUMATERA BARAT",
+  "kabupaten": "KABUPATEN PASAMAN"
+ },
+ {
+  "provinsi": "SUMATERA BARAT",
+  "kabupaten": "KABUPATEN SOLOK SELATAN"
+ },
+ {
+  "provinsi": "SUMATERA BARAT",
+  "kabupaten": "KABUPATEN DHARMASRAYA"
+ },
+ {
+  "provinsi": "SUMATERA BARAT",
+  "kabupaten": "KABUPATEN PASAMAN BARAT"
+ },
+ {
+  "provinsi": "SUMATERA BARAT",
+  "kabupaten": "KOTA PADANG"
+ },
+ {
+  "provinsi": "SUMATERA BARAT",
+  "kabupaten": "KOTA SOLOK"
+ },
+ {
+  "provinsi": "SUMATERA BARAT",
+  "kabupaten": "KOTA SAWAH LUNTO"
+ },
+ {
+  "provinsi": "SUMATERA BARAT",
+  "kabupaten": "KOTA PADANG PANJANG"
+ },
+ {
+  "provinsi": "SUMATERA BARAT",
+  "kabupaten": "KOTA BUKITTINGGI"
+ },
+ {
+  "provinsi": "SUMATERA BARAT",
+  "kabupaten": "KOTA PAYAKUMBUH"
+ },
+ {
+  "provinsi": "SUMATERA BARAT",
+  "kabupaten": "KOTA PARIAMAN"
+ },
+ {
+  "provinsi": "RIAU",
+  "kabupaten": "KABUPATEN KUANTAN SINGINGI"
+ },
+ {
+  "provinsi": "RIAU",
+  "kabupaten": "KABUPATEN INDRAGIRI HULU"
+ },
+ {
+  "provinsi": "RIAU",
+  "kabupaten": "KABUPATEN INDRAGIRI HILIR"
+ },
+ {
+  "provinsi": "RIAU",
+  "kabupaten": "KABUPATEN PELALAWAN"
+ },
+ {
+  "provinsi": "RIAU",
+  "kabupaten": "KABUPATEN S I A K"
+ },
+ {
+  "provinsi": "RIAU",
+  "kabupaten": "KABUPATEN KAMPAR"
+ },
+ {
+  "provinsi": "RIAU",
+  "kabupaten": "KABUPATEN ROKAN HULU"
+ },
+ {
+  "provinsi": "RIAU",
+  "kabupaten": "KABUPATEN BENGKALIS"
+ },
+ {
+  "provinsi": "RIAU",
+  "kabupaten": "KABUPATEN ROKAN HILIR"
+ },
+ {
+  "provinsi": "RIAU",
+  "kabupaten": "KABUPATEN KEPULAUAN MERANTI"
+ },
+ {
+  "provinsi": "RIAU",
+  "kabupaten": "KOTA PEKANBARU"
+ },
+ {
+  "provinsi": "RIAU",
+  "kabupaten": "KOTA D U M A I"
+ },
+ {
+  "provinsi": "JAMBI",
+  "kabupaten": "KABUPATEN KERINCI"
+ },
+ {
+  "provinsi": "JAMBI",
+  "kabupaten": "KABUPATEN MERANGIN"
+ },
+ {
+  "provinsi": "JAMBI",
+  "kabupaten": "KABUPATEN SAROLANGUN"
+ },
+ {
+  "provinsi": "JAMBI",
+  "kabupaten": "KABUPATEN BATANG HARI"
+ },
+ {
+  "provinsi": "JAMBI",
+  "kabupaten": "KABUPATEN MUARO JAMBI"
+ },
+ {
+  "provinsi": "JAMBI",
+  "kabupaten": "KABUPATEN TANJUNG JABUNG TIMUR"
+ },
+ {
+  "provinsi": "JAMBI",
+  "kabupaten": "KABUPATEN TANJUNG JABUNG BARAT"
+ },
+ {
+  "provinsi": "JAMBI",
+  "kabupaten": "KABUPATEN TEBO"
+ },
+ {
+  "provinsi": "JAMBI",
+  "kabupaten": "KABUPATEN BUNGO"
+ },
+ {
+  "provinsi": "JAMBI",
+  "kabupaten": "KOTA JAMBI"
+ },
+ {
+  "provinsi": "JAMBI",
+  "kabupaten": "KOTA SUNGAI PENUH"
+ },
+ {
+  "provinsi": "SUMATERA SELATAN",
+  "kabupaten": "KABUPATEN OGAN KOMERING ULU"
+ },
+ {
+  "provinsi": "SUMATERA SELATAN",
+  "kabupaten": "KABUPATEN OGAN KOMERING ILIR"
+ },
+ {
+  "provinsi": "SUMATERA SELATAN",
+  "kabupaten": "KABUPATEN MUARA ENIM"
+ },
+ {
+  "provinsi": "SUMATERA SELATAN",
+  "kabupaten": "KABUPATEN LAHAT"
+ },
+ {
+  "provinsi": "SUMATERA SELATAN",
+  "kabupaten": "KABUPATEN MUSI RAWAS"
+ },
+ {
+  "provinsi": "SUMATERA SELATAN",
+  "kabupaten": "KABUPATEN MUSI BANYUASIN"
+ },
+ {
+  "provinsi": "SUMATERA SELATAN",
+  "kabupaten": "KABUPATEN BANYU ASIN"
+ },
+ {
+  "provinsi": "SUMATERA SELATAN",
+  "kabupaten": "KABUPATEN OGAN KOMERING ULU SELATAN"
+ },
+ {
+  "provinsi": "SUMATERA SELATAN",
+  "kabupaten": "KABUPATEN OGAN KOMERING ULU TIMUR"
+ },
+ {
+  "provinsi": "SUMATERA SELATAN",
+  "kabupaten": "KABUPATEN OGAN ILIR"
+ },
+ {
+  "provinsi": "SUMATERA SELATAN",
+  "kabupaten": "KABUPATEN EMPAT LAWANG"
+ },
+ {
+  "provinsi": "SUMATERA SELATAN",
+  "kabupaten": "KABUPATEN PENUKAL ABAB LEMATANG ILIR"
+ },
+ {
+  "provinsi": "SUMATERA SELATAN",
+  "kabupaten": "KABUPATEN MUSI RAWAS UTARA"
+ },
+ {
+  "provinsi": "SUMATERA SELATAN",
+  "kabupaten": "KOTA PALEMBANG"
+ },
+ {
+  "provinsi": "SUMATERA SELATAN",
+  "kabupaten": "KOTA PRABUMULIH"
+ },
+ {
+  "provinsi": "SUMATERA SELATAN",
+  "kabupaten": "KOTA PAGAR ALAM"
+ },
+ {
+  "provinsi": "SUMATERA SELATAN",
+  "kabupaten": "KOTA LUBUKLINGGAU"
+ },
+ {
+  "provinsi": "BENGKULU",
+  "kabupaten": "KABUPATEN BENGKULU SELATAN"
+ },
+ {
+  "provinsi": "BENGKULU",
+  "kabupaten": "KABUPATEN REJANG LEBONG"
+ },
+ {
+  "provinsi": "BENGKULU",
+  "kabupaten": "KABUPATEN BENGKULU UTARA"
+ },
+ {
+  "provinsi": "BENGKULU",
+  "kabupaten": "KABUPATEN KAUR"
+ },
+ {
+  "provinsi": "BENGKULU",
+  "kabupaten": "KABUPATEN SELUMA"
+ },
+ {
+  "provinsi": "BENGKULU",
+  "kabupaten": "KABUPATEN MUKOMUKO"
+ },
+ {
+  "provinsi": "BENGKULU",
+  "kabupaten": "KABUPATEN LEBONG"
+ },
+ {
+  "provinsi": "BENGKULU",
+  "kabupaten": "KABUPATEN KEPAHIANG"
+ },
+ {
+  "provinsi": "BENGKULU",
+  "kabupaten": "KABUPATEN BENGKULU TENGAH"
+ },
+ {
+  "provinsi": "BENGKULU",
+  "kabupaten": "KOTA BENGKULU"
+ },
+ {
+  "provinsi": "LAMPUNG",
+  "kabupaten": "KABUPATEN LAMPUNG BARAT"
+ },
+ {
+  "provinsi": "LAMPUNG",
+  "kabupaten": "KABUPATEN TANGGAMUS"
+ },
+ {
+  "provinsi": "LAMPUNG",
+  "kabupaten": "KABUPATEN LAMPUNG SELATAN"
+ },
+ {
+  "provinsi": "LAMPUNG",
+  "kabupaten": "KABUPATEN LAMPUNG TIMUR"
+ },
+ {
+  "provinsi": "LAMPUNG",
+  "kabupaten": "KABUPATEN LAMPUNG TENGAH"
+ },
+ {
+  "provinsi": "LAMPUNG",
+  "kabupaten": "KABUPATEN LAMPUNG UTARA"
+ },
+ {
+  "provinsi": "LAMPUNG",
+  "kabupaten": "KABUPATEN WAY KANAN"
+ },
+ {
+  "provinsi": "LAMPUNG",
+  "kabupaten": "KABUPATEN TULANGBAWANG"
+ },
+ {
+  "provinsi": "LAMPUNG",
+  "kabupaten": "KABUPATEN PESAWARAN"
+ },
+ {
+  "provinsi": "LAMPUNG",
+  "kabupaten": "KABUPATEN PRINGSEWU"
+ },
+ {
+  "provinsi": "LAMPUNG",
+  "kabupaten": "KABUPATEN MESUJI"
+ },
+ {
+  "provinsi": "LAMPUNG",
+  "kabupaten": "KABUPATEN TULANG BAWANG BARAT"
+ },
+ {
+  "provinsi": "LAMPUNG",
+  "kabupaten": "KABUPATEN PESISIR BARAT"
+ },
+ {
+  "provinsi": "LAMPUNG",
+  "kabupaten": "KOTA BANDAR LAMPUNG"
+ },
+ {
+  "provinsi": "LAMPUNG",
+  "kabupaten": "KOTA METRO"
+ },
+ {
+  "provinsi": "KEPULAUAN BANGKA BELITUNG",
+  "kabupaten": "KABUPATEN BANGKA"
+ },
+ {
+  "provinsi": "KEPULAUAN BANGKA BELITUNG",
+  "kabupaten": "KABUPATEN BELITUNG"
+ },
+ {
+  "provinsi": "KEPULAUAN BANGKA BELITUNG",
+  "kabupaten": "KABUPATEN BANGKA BARAT"
+ },
+ {
+  "provinsi": "KEPULAUAN BANGKA BELITUNG",
+  "kabupaten": "KABUPATEN BANGKA TENGAH"
+ },
+ {
+  "provinsi": "KEPULAUAN BANGKA BELITUNG",
+  "kabupaten": "KABUPATEN BANGKA SELATAN"
+ },
+ {
+  "provinsi": "KEPULAUAN BANGKA BELITUNG",
+  "kabupaten": "KABUPATEN BELITUNG TIMUR"
+ },
+ {
+  "provinsi": "KEPULAUAN BANGKA BELITUNG",
+  "kabupaten": "KOTA PANGKAL PINANG"
+ },
+ {
+  "provinsi": "KEPULAUAN RIAU",
+  "kabupaten": "KABUPATEN KARIMUN"
+ },
+ {
+  "provinsi": "KEPULAUAN RIAU",
+  "kabupaten": "KABUPATEN BINTAN"
+ },
+ {
+  "provinsi": "KEPULAUAN RIAU",
+  "kabupaten": "KABUPATEN NATUNA"
+ },
+ {
+  "provinsi": "KEPULAUAN RIAU",
+  "kabupaten": "KABUPATEN LINGGA"
+ },
+ {
+  "provinsi": "KEPULAUAN RIAU",
+  "kabupaten": "KABUPATEN KEPULAUAN ANAMBAS"
+ },
+ {
+  "provinsi": "KEPULAUAN RIAU",
+  "kabupaten": "KOTA B A T A M"
+ },
+ {
+  "provinsi": "KEPULAUAN RIAU",
+  "kabupaten": "KOTA TANJUNG PINANG"
+ },
+ {
+  "provinsi": "DKI JAKARTA",
+  "kabupaten": "KABUPATEN KEPULAUAN SERIBU"
+ },
+ {
+  "provinsi": "DKI JAKARTA",
+  "kabupaten": "KOTA JAKARTA SELATAN"
+ },
+ {
+  "provinsi": "DKI JAKARTA",
+  "kabupaten": "KOTA JAKARTA TIMUR"
+ },
+ {
+  "provinsi": "DKI JAKARTA",
+  "kabupaten": "KOTA JAKARTA PUSAT"
+ },
+ {
+  "provinsi": "DKI JAKARTA",
+  "kabupaten": "KOTA JAKARTA BARAT"
+ },
+ {
+  "provinsi": "DKI JAKARTA",
+  "kabupaten": "KOTA JAKARTA UTARA"
+ },
+ {
+  "provinsi": "JAWA BARAT",
+  "kabupaten": "KABUPATEN BOGOR"
+ },
+ {
+  "provinsi": "JAWA BARAT",
+  "kabupaten": "KABUPATEN SUKABUMI"
+ },
+ {
+  "provinsi": "JAWA BARAT",
+  "kabupaten": "KABUPATEN CIANJUR"
+ },
+ {
+  "provinsi": "JAWA BARAT",
+  "kabupaten": "KABUPATEN BANDUNG"
+ },
+ {
+  "provinsi": "JAWA BARAT",
+  "kabupaten": "KABUPATEN GARUT"
+ },
+ {
+  "provinsi": "JAWA BARAT",
+  "kabupaten": "KABUPATEN TASIKMALAYA"
+ },
+ {
+  "provinsi": "JAWA BARAT",
+  "kabupaten": "KABUPATEN CIAMIS"
+ },
+ {
+  "provinsi": "JAWA BARAT",
+  "kabupaten": "KABUPATEN KUNINGAN"
+ },
+ {
+  "provinsi": "JAWA BARAT",
+  "kabupaten": "KABUPATEN CIREBON"
+ },
+ {
+  "provinsi": "JAWA BARAT",
+  "kabupaten": "KABUPATEN MAJALENGKA"
+ },
+ {
+  "provinsi": "JAWA BARAT",
+  "kabupaten": "KABUPATEN SUMEDANG"
+ },
+ {
+  "provinsi": "JAWA BARAT",
+  "kabupaten": "KABUPATEN INDRAMAYU"
+ },
+ {
+  "provinsi": "JAWA BARAT",
+  "kabupaten": "KABUPATEN SUBANG"
+ },
+ {
+  "provinsi": "JAWA BARAT",
+  "kabupaten": "KABUPATEN PURWAKARTA"
+ },
+ {
+  "provinsi": "JAWA BARAT",
+  "kabupaten": "KABUPATEN KARAWANG"
+ },
+ {
+  "provinsi": "JAWA BARAT",
+  "kabupaten": "KABUPATEN BEKASI"
+ },
+ {
+  "provinsi": "JAWA BARAT",
+  "kabupaten": "KABUPATEN BANDUNG BARAT"
+ },
+ {
+  "provinsi": "JAWA BARAT",
+  "kabupaten": "KABUPATEN PANGANDARAN"
+ },
+ {
+  "provinsi": "JAWA BARAT",
+  "kabupaten": "KOTA BOGOR"
+ },
+ {
+  "provinsi": "JAWA BARAT",
+  "kabupaten": "KOTA SUKABUMI"
+ },
+ {
+  "provinsi": "JAWA BARAT",
+  "kabupaten": "KOTA BANDUNG"
+ },
+ {
+  "provinsi": "JAWA BARAT",
+  "kabupaten": "KOTA CIREBON"
+ },
+ {
+  "provinsi": "JAWA BARAT",
+  "kabupaten": "KOTA BEKASI"
+ },
+ {
+  "provinsi": "JAWA BARAT",
+  "kabupaten": "KOTA DEPOK"
+ },
+ {
+  "provinsi": "JAWA BARAT",
+  "kabupaten": "KOTA CIMAHI"
+ },
+ {
+  "provinsi": "JAWA BARAT",
+  "kabupaten": "KOTA TASIKMALAYA"
+ },
+ {
+  "provinsi": "JAWA BARAT",
+  "kabupaten": "KOTA BANJAR"
+ },
+ {
+  "provinsi": "JAWA TENGAH",
+  "kabupaten": "KABUPATEN CILACAP"
+ },
+ {
+  "provinsi": "JAWA TENGAH",
+  "kabupaten": "KABUPATEN BANYUMAS"
+ },
+ {
+  "provinsi": "JAWA TENGAH",
+  "kabupaten": "KABUPATEN PURBALINGGA"
+ },
+ {
+  "provinsi": "JAWA TENGAH",
+  "kabupaten": "KABUPATEN BANJARNEGARA"
+ },
+ {
+  "provinsi": "JAWA TENGAH",
+  "kabupaten": "KABUPATEN KEBUMEN"
+ },
+ {
+  "provinsi": "JAWA TENGAH",
+  "kabupaten": "KABUPATEN PURWOREJO"
+ },
+ {
+  "provinsi": "JAWA TENGAH",
+  "kabupaten": "KABUPATEN WONOSOBO"
+ },
+ {
+  "provinsi": "JAWA TENGAH",
+  "kabupaten": "KABUPATEN MAGELANG"
+ },
+ {
+  "provinsi": "JAWA TENGAH",
+  "kabupaten": "KABUPATEN BOYOLALI"
+ },
+ {
+  "provinsi": "JAWA TENGAH",
+  "kabupaten": "KABUPATEN KLATEN"
+ },
+ {
+  "provinsi": "JAWA TENGAH",
+  "kabupaten": "KABUPATEN SUKOHARJO"
+ },
+ {
+  "provinsi": "JAWA TENGAH",
+  "kabupaten": "KABUPATEN WONOGIRI"
+ },
+ {
+  "provinsi": "JAWA TENGAH",
+  "kabupaten": "KABUPATEN KARANGANYAR"
+ },
+ {
+  "provinsi": "JAWA TENGAH",
+  "kabupaten": "KABUPATEN SRAGEN"
+ },
+ {
+  "provinsi": "JAWA TENGAH",
+  "kabupaten": "KABUPATEN GROBOGAN"
+ },
+ {
+  "provinsi": "JAWA TENGAH",
+  "kabupaten": "KABUPATEN BLORA"
+ },
+ {
+  "provinsi": "JAWA TENGAH",
+  "kabupaten": "KABUPATEN REMBANG"
+ },
+ {
+  "provinsi": "JAWA TENGAH",
+  "kabupaten": "KABUPATEN PATI"
+ },
+ {
+  "provinsi": "JAWA TENGAH",
+  "kabupaten": "KABUPATEN KUDUS"
+ },
+ {
+  "provinsi": "JAWA TENGAH",
+  "kabupaten": "KABUPATEN JEPARA"
+ },
+ {
+  "provinsi": "JAWA TENGAH",
+  "kabupaten": "KABUPATEN DEMAK"
+ },
+ {
+  "provinsi": "JAWA TENGAH",
+  "kabupaten": "KABUPATEN SEMARANG"
+ },
+ {
+  "provinsi": "JAWA TENGAH",
+  "kabupaten": "KABUPATEN TEMANGGUNG"
+ },
+ {
+  "provinsi": "JAWA TENGAH",
+  "kabupaten": "KABUPATEN KENDAL"
+ },
+ {
+  "provinsi": "JAWA TENGAH",
+  "kabupaten": "KABUPATEN BATANG"
+ },
+ {
+  "provinsi": "JAWA TENGAH",
+  "kabupaten": "KABUPATEN PEKALONGAN"
+ },
+ {
+  "provinsi": "JAWA TENGAH",
+  "kabupaten": "KABUPATEN PEMALANG"
+ },
+ {
+  "provinsi": "JAWA TENGAH",
+  "kabupaten": "KABUPATEN TEGAL"
+ },
+ {
+  "provinsi": "JAWA TENGAH",
+  "kabupaten": "KABUPATEN BREBES"
+ },
+ {
+  "provinsi": "JAWA TENGAH",
+  "kabupaten": "KOTA MAGELANG"
+ },
+ {
+  "provinsi": "JAWA TENGAH",
+  "kabupaten": "KOTA SURAKARTA"
+ },
+ {
+  "provinsi": "JAWA TENGAH",
+  "kabupaten": "KOTA SALATIGA"
+ },
+ {
+  "provinsi": "JAWA TENGAH",
+  "kabupaten": "KOTA SEMARANG"
+ },
+ {
+  "provinsi": "JAWA TENGAH",
+  "kabupaten": "KOTA PEKALONGAN"
+ },
+ {
+  "provinsi": "JAWA TENGAH",
+  "kabupaten": "KOTA TEGAL"
+ },
+ {
+  "provinsi": "DI YOGYAKARTA",
+  "kabupaten": "KABUPATEN KULON PROGO"
+ },
+ {
+  "provinsi": "DI YOGYAKARTA",
+  "kabupaten": "KABUPATEN BANTUL"
+ },
+ {
+  "provinsi": "DI YOGYAKARTA",
+  "kabupaten": "KABUPATEN GUNUNG KIDUL"
+ },
+ {
+  "provinsi": "DI YOGYAKARTA",
+  "kabupaten": "KABUPATEN SLEMAN"
+ },
+ {
+  "provinsi": "DI YOGYAKARTA",
+  "kabupaten": "KOTA YOGYAKARTA"
+ },
+ {
+  "provinsi": "JAWA TIMUR",
+  "kabupaten": "KABUPATEN PACITAN"
+ },
+ {
+  "provinsi": "JAWA TIMUR",
+  "kabupaten": "KABUPATEN PONOROGO"
+ },
+ {
+  "provinsi": "JAWA TIMUR",
+  "kabupaten": "KABUPATEN TRENGGALEK"
+ },
+ {
+  "provinsi": "JAWA TIMUR",
+  "kabupaten": "KABUPATEN TULUNGAGUNG"
+ },
+ {
+  "provinsi": "JAWA TIMUR",
+  "kabupaten": "KABUPATEN BLITAR"
+ },
+ {
+  "provinsi": "JAWA TIMUR",
+  "kabupaten": "KABUPATEN KEDIRI"
+ },
+ {
+  "provinsi": "JAWA TIMUR",
+  "kabupaten": "KABUPATEN MALANG"
+ },
+ {
+  "provinsi": "JAWA TIMUR",
+  "kabupaten": "KABUPATEN LUMAJANG"
+ },
+ {
+  "provinsi": "JAWA TIMUR",
+  "kabupaten": "KABUPATEN JEMBER"
+ },
+ {
+  "provinsi": "JAWA TIMUR",
+  "kabupaten": "KABUPATEN BANYUWANGI"
+ },
+ {
+  "provinsi": "JAWA TIMUR",
+  "kabupaten": "KABUPATEN BONDOWOSO"
+ },
+ {
+  "provinsi": "JAWA TIMUR",
+  "kabupaten": "KABUPATEN SITUBONDO"
+ },
+ {
+  "provinsi": "JAWA TIMUR",
+  "kabupaten": "KABUPATEN PROBOLINGGO"
+ },
+ {
+  "provinsi": "JAWA TIMUR",
+  "kabupaten": "KABUPATEN PASURUAN"
+ },
+ {
+  "provinsi": "JAWA TIMUR",
+  "kabupaten": "KABUPATEN SIDOARJO"
+ },
+ {
+  "provinsi": "JAWA TIMUR",
+  "kabupaten": "KABUPATEN MOJOKERTO"
+ },
+ {
+  "provinsi": "JAWA TIMUR",
+  "kabupaten": "KABUPATEN JOMBANG"
+ },
+ {
+  "provinsi": "JAWA TIMUR",
+  "kabupaten": "KABUPATEN NGANJUK"
+ },
+ {
+  "provinsi": "JAWA TIMUR",
+  "kabupaten": "KABUPATEN MADIUN"
+ },
+ {
+  "provinsi": "JAWA TIMUR",
+  "kabupaten": "KABUPATEN MAGETAN"
+ },
+ {
+  "provinsi": "JAWA TIMUR",
+  "kabupaten": "KABUPATEN NGAWI"
+ },
+ {
+  "provinsi": "JAWA TIMUR",
+  "kabupaten": "KABUPATEN BOJONEGORO"
+ },
+ {
+  "provinsi": "JAWA TIMUR",
+  "kabupaten": "KABUPATEN TUBAN"
+ },
+ {
+  "provinsi": "JAWA TIMUR",
+  "kabupaten": "KABUPATEN LAMONGAN"
+ },
+ {
+  "provinsi": "JAWA TIMUR",
+  "kabupaten": "KABUPATEN GRESIK"
+ },
+ {
+  "provinsi": "JAWA TIMUR",
+  "kabupaten": "KABUPATEN BANGKALAN"
+ },
+ {
+  "provinsi": "JAWA TIMUR",
+  "kabupaten": "KABUPATEN SAMPANG"
+ },
+ {
+  "provinsi": "JAWA TIMUR",
+  "kabupaten": "KABUPATEN PAMEKASAN"
+ },
+ {
+  "provinsi": "JAWA TIMUR",
+  "kabupaten": "KABUPATEN SUMENEP"
+ },
+ {
+  "provinsi": "JAWA TIMUR",
+  "kabupaten": "KOTA KEDIRI"
+ },
+ {
+  "provinsi": "JAWA TIMUR",
+  "kabupaten": "KOTA BLITAR"
+ },
+ {
+  "provinsi": "JAWA TIMUR",
+  "kabupaten": "KOTA MALANG"
+ },
+ {
+  "provinsi": "JAWA TIMUR",
+  "kabupaten": "KOTA PROBOLINGGO"
+ },
+ {
+  "provinsi": "JAWA TIMUR",
+  "kabupaten": "KOTA PASURUAN"
+ },
+ {
+  "provinsi": "JAWA TIMUR",
+  "kabupaten": "KOTA MOJOKERTO"
+ },
+ {
+  "provinsi": "JAWA TIMUR",
+  "kabupaten": "KOTA MADIUN"
+ },
+ {
+  "provinsi": "JAWA TIMUR",
+  "kabupaten": "KOTA SURABAYA"
+ },
+ {
+  "provinsi": "JAWA TIMUR",
+  "kabupaten": "KOTA BATU"
+ },
+ {
+  "provinsi": "BANTEN",
+  "kabupaten": "KABUPATEN PANDEGLANG"
+ },
+ {
+  "provinsi": "BANTEN",
+  "kabupaten": "KABUPATEN LEBAK"
+ },
+ {
+  "provinsi": "BANTEN",
+  "kabupaten": "KABUPATEN TANGERANG"
+ },
+ {
+  "provinsi": "BANTEN",
+  "kabupaten": "KABUPATEN SERANG"
+ },
+ {
+  "provinsi": "BANTEN",
+  "kabupaten": "KOTA TANGERANG"
+ },
+ {
+  "provinsi": "BANTEN",
+  "kabupaten": "KOTA CILEGON"
+ },
+ {
+  "provinsi": "BANTEN",
+  "kabupaten": "KOTA SERANG"
+ },
+ {
+  "provinsi": "BANTEN",
+  "kabupaten": "KOTA TANGERANG SELATAN"
+ },
+ {
+  "provinsi": "BALI",
+  "kabupaten": "KABUPATEN JEMBRANA"
+ },
+ {
+  "provinsi": "BALI",
+  "kabupaten": "KABUPATEN TABANAN"
+ },
+ {
+  "provinsi": "BALI",
+  "kabupaten": "KABUPATEN BADUNG"
+ },
+ {
+  "provinsi": "BALI",
+  "kabupaten": "KABUPATEN GIANYAR"
+ },
+ {
+  "provinsi": "BALI",
+  "kabupaten": "KABUPATEN KLUNGKUNG"
+ },
+ {
+  "provinsi": "BALI",
+  "kabupaten": "KABUPATEN BANGLI"
+ },
+ {
+  "provinsi": "BALI",
+  "kabupaten": "KABUPATEN KARANG ASEM"
+ },
+ {
+  "provinsi": "BALI",
+  "kabupaten": "KABUPATEN BULELENG"
+ },
+ {
+  "provinsi": "BALI",
+  "kabupaten": "KOTA DENPASAR"
+ },
+ {
+  "provinsi": "NUSA TENGGARA BARAT",
+  "kabupaten": "KABUPATEN LOMBOK BARAT"
+ },
+ {
+  "provinsi": "NUSA TENGGARA BARAT",
+  "kabupaten": "KABUPATEN LOMBOK TENGAH"
+ },
+ {
+  "provinsi": "NUSA TENGGARA BARAT",
+  "kabupaten": "KABUPATEN LOMBOK TIMUR"
+ },
+ {
+  "provinsi": "NUSA TENGGARA BARAT",
+  "kabupaten": "KABUPATEN SUMBAWA"
+ },
+ {
+  "provinsi": "NUSA TENGGARA BARAT",
+  "kabupaten": "KABUPATEN DOMPU"
+ },
+ {
+  "provinsi": "NUSA TENGGARA BARAT",
+  "kabupaten": "KABUPATEN BIMA"
+ },
+ {
+  "provinsi": "NUSA TENGGARA BARAT",
+  "kabupaten": "KABUPATEN SUMBAWA BARAT"
+ },
+ {
+  "provinsi": "NUSA TENGGARA BARAT",
+  "kabupaten": "KABUPATEN LOMBOK UTARA"
+ },
+ {
+  "provinsi": "NUSA TENGGARA BARAT",
+  "kabupaten": "KOTA MATARAM"
+ },
+ {
+  "provinsi": "NUSA TENGGARA BARAT",
+  "kabupaten": "KOTA BIMA"
+ },
+ {
+  "provinsi": "NUSA TENGGARA TIMUR",
+  "kabupaten": "KABUPATEN SUMBA BARAT"
+ },
+ {
+  "provinsi": "NUSA TENGGARA TIMUR",
+  "kabupaten": "KABUPATEN SUMBA TIMUR"
+ },
+ {
+  "provinsi": "NUSA TENGGARA TIMUR",
+  "kabupaten": "KABUPATEN KUPANG"
+ },
+ {
+  "provinsi": "NUSA TENGGARA TIMUR",
+  "kabupaten": "KABUPATEN TIMOR TENGAH SELATAN"
+ },
+ {
+  "provinsi": "NUSA TENGGARA TIMUR",
+  "kabupaten": "KABUPATEN TIMOR TENGAH UTARA"
+ },
+ {
+  "provinsi": "NUSA TENGGARA TIMUR",
+  "kabupaten": "KABUPATEN BELU"
+ },
+ {
+  "provinsi": "NUSA TENGGARA TIMUR",
+  "kabupaten": "KABUPATEN ALOR"
+ },
+ {
+  "provinsi": "NUSA TENGGARA TIMUR",
+  "kabupaten": "KABUPATEN LEMBATA"
+ },
+ {
+  "provinsi": "NUSA TENGGARA TIMUR",
+  "kabupaten": "KABUPATEN FLORES TIMUR"
+ },
+ {
+  "provinsi": "NUSA TENGGARA TIMUR",
+  "kabupaten": "KABUPATEN SIKKA"
+ },
+ {
+  "provinsi": "NUSA TENGGARA TIMUR",
+  "kabupaten": "KABUPATEN ENDE"
+ },
+ {
+  "provinsi": "NUSA TENGGARA TIMUR",
+  "kabupaten": "KABUPATEN NGADA"
+ },
+ {
+  "provinsi": "NUSA TENGGARA TIMUR",
+  "kabupaten": "KABUPATEN MANGGARAI"
+ },
+ {
+  "provinsi": "NUSA TENGGARA TIMUR",
+  "kabupaten": "KABUPATEN ROTE NDAO"
+ },
+ {
+  "provinsi": "NUSA TENGGARA TIMUR",
+  "kabupaten": "KABUPATEN MANGGARAI BARAT"
+ },
+ {
+  "provinsi": "NUSA TENGGARA TIMUR",
+  "kabupaten": "KABUPATEN SUMBA TENGAH"
+ },
+ {
+  "provinsi": "NUSA TENGGARA TIMUR",
+  "kabupaten": "KABUPATEN SUMBA BARAT DAYA"
+ },
+ {
+  "provinsi": "NUSA TENGGARA TIMUR",
+  "kabupaten": "KABUPATEN NAGEKEO"
+ },
+ {
+  "provinsi": "NUSA TENGGARA TIMUR",
+  "kabupaten": "KABUPATEN MANGGARAI TIMUR"
+ },
+ {
+  "provinsi": "NUSA TENGGARA TIMUR",
+  "kabupaten": "KABUPATEN SABU RAIJUA"
+ },
+ {
+  "provinsi": "NUSA TENGGARA TIMUR",
+  "kabupaten": "KABUPATEN MALAKA"
+ },
+ {
+  "provinsi": "NUSA TENGGARA TIMUR",
+  "kabupaten": "KOTA KUPANG"
+ },
+ {
+  "provinsi": "KALIMANTAN BARAT",
+  "kabupaten": "KABUPATEN SAMBAS"
+ },
+ {
+  "provinsi": "KALIMANTAN BARAT",
+  "kabupaten": "KABUPATEN BENGKAYANG"
+ },
+ {
+  "provinsi": "KALIMANTAN BARAT",
+  "kabupaten": "KABUPATEN LANDAK"
+ },
+ {
+  "provinsi": "KALIMANTAN BARAT",
+  "kabupaten": "KABUPATEN MEMPAWAH"
+ },
+ {
+  "provinsi": "KALIMANTAN BARAT",
+  "kabupaten": "KABUPATEN SANGGAU"
+ },
+ {
+  "provinsi": "KALIMANTAN BARAT",
+  "kabupaten": "KABUPATEN KETAPANG"
+ },
+ {
+  "provinsi": "KALIMANTAN BARAT",
+  "kabupaten": "KABUPATEN SINTANG"
+ },
+ {
+  "provinsi": "KALIMANTAN BARAT",
+  "kabupaten": "KABUPATEN KAPUAS HULU"
+ },
+ {
+  "provinsi": "KALIMANTAN BARAT",
+  "kabupaten": "KABUPATEN SEKADAU"
+ },
+ {
+  "provinsi": "KALIMANTAN BARAT",
+  "kabupaten": "KABUPATEN MELAWI"
+ },
+ {
+  "provinsi": "KALIMANTAN BARAT",
+  "kabupaten": "KABUPATEN KAYONG UTARA"
+ },
+ {
+  "provinsi": "KALIMANTAN BARAT",
+  "kabupaten": "KABUPATEN KUBU RAYA"
+ },
+ {
+  "provinsi": "KALIMANTAN BARAT",
+  "kabupaten": "KOTA PONTIANAK"
+ },
+ {
+  "provinsi": "KALIMANTAN BARAT",
+  "kabupaten": "KOTA SINGKAWANG"
+ },
+ {
+  "provinsi": "KALIMANTAN TENGAH",
+  "kabupaten": "KABUPATEN KOTAWARINGIN BARAT"
+ },
+ {
+  "provinsi": "KALIMANTAN TENGAH",
+  "kabupaten": "KABUPATEN KOTAWARINGIN TIMUR"
+ },
+ {
+  "provinsi": "KALIMANTAN TENGAH",
+  "kabupaten": "KABUPATEN KAPUAS"
+ },
+ {
+  "provinsi": "KALIMANTAN TENGAH",
+  "kabupaten": "KABUPATEN BARITO SELATAN"
+ },
+ {
+  "provinsi": "KALIMANTAN TENGAH",
+  "kabupaten": "KABUPATEN BARITO UTARA"
+ },
+ {
+  "provinsi": "KALIMANTAN TENGAH",
+  "kabupaten": "KABUPATEN SUKAMARA"
+ },
+ {
+  "provinsi": "KALIMANTAN TENGAH",
+  "kabupaten": "KABUPATEN LAMANDAU"
+ },
+ {
+  "provinsi": "KALIMANTAN TENGAH",
+  "kabupaten": "KABUPATEN SERUYAN"
+ },
+ {
+  "provinsi": "KALIMANTAN TENGAH",
+  "kabupaten": "KABUPATEN KATINGAN"
+ },
+ {
+  "provinsi": "KALIMANTAN TENGAH",
+  "kabupaten": "KABUPATEN PULANG PISAU"
+ },
+ {
+  "provinsi": "KALIMANTAN TENGAH",
+  "kabupaten": "KABUPATEN GUNUNG MAS"
+ },
+ {
+  "provinsi": "KALIMANTAN TENGAH",
+  "kabupaten": "KABUPATEN BARITO TIMUR"
+ },
+ {
+  "provinsi": "KALIMANTAN TENGAH",
+  "kabupaten": "KABUPATEN MURUNG RAYA"
+ },
+ {
+  "provinsi": "KALIMANTAN TENGAH",
+  "kabupaten": "KOTA PALANGKA RAYA"
+ },
+ {
+  "provinsi": "KALIMANTAN SELATAN",
+  "kabupaten": "KABUPATEN TANAH LAUT"
+ },
+ {
+  "provinsi": "KALIMANTAN SELATAN",
+  "kabupaten": "KABUPATEN KOTA BARU"
+ },
+ {
+  "provinsi": "KALIMANTAN SELATAN",
+  "kabupaten": "KABUPATEN BANJAR"
+ },
+ {
+  "provinsi": "KALIMANTAN SELATAN",
+  "kabupaten": "KABUPATEN BARITO KUALA"
+ },
+ {
+  "provinsi": "KALIMANTAN SELATAN",
+  "kabupaten": "KABUPATEN TAPIN"
+ },
+ {
+  "provinsi": "KALIMANTAN SELATAN",
+  "kabupaten": "KABUPATEN HULU SUNGAI SELATAN"
+ },
+ {
+  "provinsi": "KALIMANTAN SELATAN",
+  "kabupaten": "KABUPATEN HULU SUNGAI TENGAH"
+ },
+ {
+  "provinsi": "KALIMANTAN SELATAN",
+  "kabupaten": "KABUPATEN HULU SUNGAI UTARA"
+ },
+ {
+  "provinsi": "KALIMANTAN SELATAN",
+  "kabupaten": "KABUPATEN TABALONG"
+ },
+ {
+  "provinsi": "KALIMANTAN SELATAN",
+  "kabupaten": "KABUPATEN TANAH BUMBU"
+ },
+ {
+  "provinsi": "KALIMANTAN SELATAN",
+  "kabupaten": "KABUPATEN BALANGAN"
+ },
+ {
+  "provinsi": "KALIMANTAN SELATAN",
+  "kabupaten": "KOTA BANJARMASIN"
+ },
+ {
+  "provinsi": "KALIMANTAN SELATAN",
+  "kabupaten": "KOTA BANJAR BARU"
+ },
+ {
+  "provinsi": "KALIMANTAN TIMUR",
+  "kabupaten": "KABUPATEN PASER"
+ },
+ {
+  "provinsi": "KALIMANTAN TIMUR",
+  "kabupaten": "KABUPATEN KUTAI BARAT"
+ },
+ {
+  "provinsi": "KALIMANTAN TIMUR",
+  "kabupaten": "KABUPATEN KUTAI KARTANEGARA"
+ },
+ {
+  "provinsi": "KALIMANTAN TIMUR",
+  "kabupaten": "KABUPATEN KUTAI TIMUR"
+ },
+ {
+  "provinsi": "KALIMANTAN TIMUR",
+  "kabupaten": "KABUPATEN BERAU"
+ },
+ {
+  "provinsi": "KALIMANTAN TIMUR",
+  "kabupaten": "KABUPATEN PENAJAM PASER UTARA"
+ },
+ {
+  "provinsi": "KALIMANTAN TIMUR",
+  "kabupaten": "KABUPATEN MAHAKAM HULU"
+ },
+ {
+  "provinsi": "KALIMANTAN TIMUR",
+  "kabupaten": "KOTA BALIKPAPAN"
+ },
+ {
+  "provinsi": "KALIMANTAN TIMUR",
+  "kabupaten": "KOTA SAMARINDA"
+ },
+ {
+  "provinsi": "KALIMANTAN TIMUR",
+  "kabupaten": "KOTA BONTANG"
+ },
+ {
+  "provinsi": "KALIMANTAN UTARA",
+  "kabupaten": "KABUPATEN MALINAU"
+ },
+ {
+  "provinsi": "KALIMANTAN UTARA",
+  "kabupaten": "KABUPATEN BULUNGAN"
+ },
+ {
+  "provinsi": "KALIMANTAN UTARA",
+  "kabupaten": "KABUPATEN TANA TIDUNG"
+ },
+ {
+  "provinsi": "KALIMANTAN UTARA",
+  "kabupaten": "KABUPATEN NUNUKAN"
+ },
+ {
+  "provinsi": "KALIMANTAN UTARA",
+  "kabupaten": "KOTA TARAKAN"
+ },
+ {
+  "provinsi": "SULAWESI UTARA",
+  "kabupaten": "KABUPATEN BOLAANG MONGONDOW"
+ },
+ {
+  "provinsi": "SULAWESI UTARA",
+  "kabupaten": "KABUPATEN MINAHASA"
+ },
+ {
+  "provinsi": "SULAWESI UTARA",
+  "kabupaten": "KABUPATEN KEPULAUAN SANGIHE"
+ },
+ {
+  "provinsi": "SULAWESI UTARA",
+  "kabupaten": "KABUPATEN KEPULAUAN TALAUD"
+ },
+ {
+  "provinsi": "SULAWESI UTARA",
+  "kabupaten": "KABUPATEN MINAHASA SELATAN"
+ },
+ {
+  "provinsi": "SULAWESI UTARA",
+  "kabupaten": "KABUPATEN MINAHASA UTARA"
+ },
+ {
+  "provinsi": "SULAWESI UTARA",
+  "kabupaten": "KABUPATEN BOLAANG MONGONDOW UTARA"
+ },
+ {
+  "provinsi": "SULAWESI UTARA",
+  "kabupaten": "KABUPATEN SIAU TAGULANDANG BIARO"
+ },
+ {
+  "provinsi": "SULAWESI UTARA",
+  "kabupaten": "KABUPATEN MINAHASA TENGGARA"
+ },
+ {
+  "provinsi": "SULAWESI UTARA",
+  "kabupaten": "KABUPATEN BOLAANG MONGONDOW SELATAN"
+ },
+ {
+  "provinsi": "SULAWESI UTARA",
+  "kabupaten": "KABUPATEN BOLAANG MONGONDOW TIMUR"
+ },
+ {
+  "provinsi": "SULAWESI UTARA",
+  "kabupaten": "KOTA MANADO"
+ },
+ {
+  "provinsi": "SULAWESI UTARA",
+  "kabupaten": "KOTA BITUNG"
+ },
+ {
+  "provinsi": "SULAWESI UTARA",
+  "kabupaten": "KOTA TOMOHON"
+ },
+ {
+  "provinsi": "SULAWESI UTARA",
+  "kabupaten": "KOTA KOTAMOBAGU"
+ },
+ {
+  "provinsi": "SULAWESI TENGAH",
+  "kabupaten": "KABUPATEN BANGGAI KEPULAUAN"
+ },
+ {
+  "provinsi": "SULAWESI TENGAH",
+  "kabupaten": "KABUPATEN BANGGAI"
+ },
+ {
+  "provinsi": "SULAWESI TENGAH",
+  "kabupaten": "KABUPATEN MOROWALI"
+ },
+ {
+  "provinsi": "SULAWESI TENGAH",
+  "kabupaten": "KABUPATEN POSO"
+ },
+ {
+  "provinsi": "SULAWESI TENGAH",
+  "kabupaten": "KABUPATEN DONGGALA"
+ },
+ {
+  "provinsi": "SULAWESI TENGAH",
+  "kabupaten": "KABUPATEN TOLI-TOLI"
+ },
+ {
+  "provinsi": "SULAWESI TENGAH",
+  "kabupaten": "KABUPATEN BUOL"
+ },
+ {
+  "provinsi": "SULAWESI TENGAH",
+  "kabupaten": "KABUPATEN PARIGI MOUTONG"
+ },
+ {
+  "provinsi": "SULAWESI TENGAH",
+  "kabupaten": "KABUPATEN TOJO UNA-UNA"
+ },
+ {
+  "provinsi": "SULAWESI TENGAH",
+  "kabupaten": "KABUPATEN SIGI"
+ },
+ {
+  "provinsi": "SULAWESI TENGAH",
+  "kabupaten": "KABUPATEN BANGGAI LAUT"
+ },
+ {
+  "provinsi": "SULAWESI TENGAH",
+  "kabupaten": "KABUPATEN MOROWALI UTARA"
+ },
+ {
+  "provinsi": "SULAWESI TENGAH",
+  "kabupaten": "KOTA PALU"
+ },
+ {
+  "provinsi": "SULAWESI SELATAN",
+  "kabupaten": "KABUPATEN KEPULAUAN SELAYAR"
+ },
+ {
+  "provinsi": "SULAWESI SELATAN",
+  "kabupaten": "KABUPATEN BULUKUMBA"
+ },
+ {
+  "provinsi": "SULAWESI SELATAN",
+  "kabupaten": "KABUPATEN BANTAENG"
+ },
+ {
+  "provinsi": "SULAWESI SELATAN",
+  "kabupaten": "KABUPATEN JENEPONTO"
+ },
+ {
+  "provinsi": "SULAWESI SELATAN",
+  "kabupaten": "KABUPATEN TAKALAR"
+ },
+ {
+  "provinsi": "SULAWESI SELATAN",
+  "kabupaten": "KABUPATEN GOWA"
+ },
+ {
+  "provinsi": "SULAWESI SELATAN",
+  "kabupaten": "KABUPATEN SINJAI"
+ },
+ {
+  "provinsi": "SULAWESI SELATAN",
+  "kabupaten": "KABUPATEN MAROS"
+ },
+ {
+  "provinsi": "SULAWESI SELATAN",
+  "kabupaten": "KABUPATEN PANGKAJENE DAN KEPULAUAN"
+ },
+ {
+  "provinsi": "SULAWESI SELATAN",
+  "kabupaten": "KABUPATEN BARRU"
+ },
+ {
+  "provinsi": "SULAWESI SELATAN",
+  "kabupaten": "KABUPATEN BONE"
+ },
+ {
+  "provinsi": "SULAWESI SELATAN",
+  "kabupaten": "KABUPATEN SOPPENG"
+ },
+ {
+  "provinsi": "SULAWESI SELATAN",
+  "kabupaten": "KABUPATEN WAJO"
+ },
+ {
+  "provinsi": "SULAWESI SELATAN",
+  "kabupaten": "KABUPATEN SIDENRENG RAPPANG"
+ },
+ {
+  "provinsi": "SULAWESI SELATAN",
+  "kabupaten": "KABUPATEN PINRANG"
+ },
+ {
+  "provinsi": "SULAWESI SELATAN",
+  "kabupaten": "KABUPATEN ENREKANG"
+ },
+ {
+  "provinsi": "SULAWESI SELATAN",
+  "kabupaten": "KABUPATEN LUWU"
+ },
+ {
+  "provinsi": "SULAWESI SELATAN",
+  "kabupaten": "KABUPATEN TANA TORAJA"
+ },
+ {
+  "provinsi": "SULAWESI SELATAN",
+  "kabupaten": "KABUPATEN LUWU UTARA"
+ },
+ {
+  "provinsi": "SULAWESI SELATAN",
+  "kabupaten": "KABUPATEN LUWU TIMUR"
+ },
+ {
+  "provinsi": "SULAWESI SELATAN",
+  "kabupaten": "KABUPATEN TORAJA UTARA"
+ },
+ {
+  "provinsi": "SULAWESI SELATAN",
+  "kabupaten": "KOTA MAKASSAR"
+ },
+ {
+  "provinsi": "SULAWESI SELATAN",
+  "kabupaten": "KOTA PAREPARE"
+ },
+ {
+  "provinsi": "SULAWESI SELATAN",
+  "kabupaten": "KOTA PALOPO"
+ },
+ {
+  "provinsi": "SULAWESI TENGGARA",
+  "kabupaten": "KABUPATEN BUTON"
+ },
+ {
+  "provinsi": "SULAWESI TENGGARA",
+  "kabupaten": "KABUPATEN MUNA"
+ },
+ {
+  "provinsi": "SULAWESI TENGGARA",
+  "kabupaten": "KABUPATEN KONAWE"
+ },
+ {
+  "provinsi": "SULAWESI TENGGARA",
+  "kabupaten": "KABUPATEN KOLAKA"
+ },
+ {
+  "provinsi": "SULAWESI TENGGARA",
+  "kabupaten": "KABUPATEN KONAWE SELATAN"
+ },
+ {
+  "provinsi": "SULAWESI TENGGARA",
+  "kabupaten": "KABUPATEN BOMBANA"
+ },
+ {
+  "provinsi": "SULAWESI TENGGARA",
+  "kabupaten": "KABUPATEN WAKATOBI"
+ },
+ {
+  "provinsi": "SULAWESI TENGGARA",
+  "kabupaten": "KABUPATEN KOLAKA UTARA"
+ },
+ {
+  "provinsi": "SULAWESI TENGGARA",
+  "kabupaten": "KABUPATEN BUTON UTARA"
+ },
+ {
+  "provinsi": "SULAWESI TENGGARA",
+  "kabupaten": "KABUPATEN KONAWE UTARA"
+ },
+ {
+  "provinsi": "SULAWESI TENGGARA",
+  "kabupaten": "KABUPATEN KOLAKA TIMUR"
+ },
+ {
+  "provinsi": "SULAWESI TENGGARA",
+  "kabupaten": "KABUPATEN KONAWE KEPULAUAN"
+ },
+ {
+  "provinsi": "SULAWESI TENGGARA",
+  "kabupaten": "KABUPATEN MUNA BARAT"
+ },
+ {
+  "provinsi": "SULAWESI TENGGARA",
+  "kabupaten": "KABUPATEN BUTON TENGAH"
+ },
+ {
+  "provinsi": "SULAWESI TENGGARA",
+  "kabupaten": "KABUPATEN BUTON SELATAN"
+ },
+ {
+  "provinsi": "SULAWESI TENGGARA",
+  "kabupaten": "KOTA KENDARI"
+ },
+ {
+  "provinsi": "SULAWESI TENGGARA",
+  "kabupaten": "KOTA BAUBAU"
+ },
+ {
+  "provinsi": "GORONTALO",
+  "kabupaten": "KABUPATEN BOALEMO"
+ },
+ {
+  "provinsi": "GORONTALO",
+  "kabupaten": "KABUPATEN GORONTALO"
+ },
+ {
+  "provinsi": "GORONTALO",
+  "kabupaten": "KABUPATEN POHUWATO"
+ },
+ {
+  "provinsi": "GORONTALO",
+  "kabupaten": "KABUPATEN BONE BOLANGO"
+ },
+ {
+  "provinsi": "GORONTALO",
+  "kabupaten": "KABUPATEN GORONTALO UTARA"
+ },
+ {
+  "provinsi": "GORONTALO",
+  "kabupaten": "KOTA GORONTALO"
+ },
+ {
+  "provinsi": "SULAWESI BARAT",
+  "kabupaten": "KABUPATEN MAJENE"
+ },
+ {
+  "provinsi": "SULAWESI BARAT",
+  "kabupaten": "KABUPATEN POLEWALI MANDAR"
+ },
+ {
+  "provinsi": "SULAWESI BARAT",
+  "kabupaten": "KABUPATEN MAMASA"
+ },
+ {
+  "provinsi": "SULAWESI BARAT",
+  "kabupaten": "KABUPATEN MAMUJU"
+ },
+ {
+  "provinsi": "SULAWESI BARAT",
+  "kabupaten": "KABUPATEN MAMUJU UTARA"
+ },
+ {
+  "provinsi": "SULAWESI BARAT",
+  "kabupaten": "KABUPATEN MAMUJU TENGAH"
+ },
+ {
+  "provinsi": "MALUKU",
+  "kabupaten": "KABUPATEN MALUKU TENGGARA BARAT"
+ },
+ {
+  "provinsi": "MALUKU",
+  "kabupaten": "KABUPATEN MALUKU TENGGARA"
+ },
+ {
+  "provinsi": "MALUKU",
+  "kabupaten": "KABUPATEN MALUKU TENGAH"
+ },
+ {
+  "provinsi": "MALUKU",
+  "kabupaten": "KABUPATEN BURU"
+ },
+ {
+  "provinsi": "MALUKU",
+  "kabupaten": "KABUPATEN KEPULAUAN ARU"
+ },
+ {
+  "provinsi": "MALUKU",
+  "kabupaten": "KABUPATEN SERAM BAGIAN BARAT"
+ },
+ {
+  "provinsi": "MALUKU",
+  "kabupaten": "KABUPATEN SERAM BAGIAN TIMUR"
+ },
+ {
+  "provinsi": "MALUKU",
+  "kabupaten": "KABUPATEN MALUKU BARAT DAYA"
+ },
+ {
+  "provinsi": "MALUKU",
+  "kabupaten": "KABUPATEN BURU SELATAN"
+ },
+ {
+  "provinsi": "MALUKU",
+  "kabupaten": "KOTA AMBON"
+ },
+ {
+  "provinsi": "MALUKU",
+  "kabupaten": "KOTA TUAL"
+ },
+ {
+  "provinsi": "MALUKU UTARA",
+  "kabupaten": "KABUPATEN HALMAHERA BARAT"
+ },
+ {
+  "provinsi": "MALUKU UTARA",
+  "kabupaten": "KABUPATEN HALMAHERA TENGAH"
+ },
+ {
+  "provinsi": "MALUKU UTARA",
+  "kabupaten": "KABUPATEN KEPULAUAN SULA"
+ },
+ {
+  "provinsi": "MALUKU UTARA",
+  "kabupaten": "KABUPATEN HALMAHERA SELATAN"
+ },
+ {
+  "provinsi": "MALUKU UTARA",
+  "kabupaten": "KABUPATEN HALMAHERA UTARA"
+ },
+ {
+  "provinsi": "MALUKU UTARA",
+  "kabupaten": "KABUPATEN HALMAHERA TIMUR"
+ },
+ {
+  "provinsi": "MALUKU UTARA",
+  "kabupaten": "KABUPATEN PULAU MOROTAI"
+ },
+ {
+  "provinsi": "MALUKU UTARA",
+  "kabupaten": "KABUPATEN PULAU TALIABU"
+ },
+ {
+  "provinsi": "MALUKU UTARA",
+  "kabupaten": "KOTA TERNATE"
+ },
+ {
+  "provinsi": "MALUKU UTARA",
+  "kabupaten": "KOTA TIDORE KEPULAUAN"
+ },
+ {
+  "provinsi": "PAPUA BARAT",
+  "kabupaten": "KABUPATEN FAKFAK"
+ },
+ {
+  "provinsi": "PAPUA BARAT",
+  "kabupaten": "KABUPATEN KAIMANA"
+ },
+ {
+  "provinsi": "PAPUA BARAT",
+  "kabupaten": "KABUPATEN TELUK WONDAMA"
+ },
+ {
+  "provinsi": "PAPUA BARAT",
+  "kabupaten": "KABUPATEN TELUK BINTUNI"
+ },
+ {
+  "provinsi": "PAPUA BARAT",
+  "kabupaten": "KABUPATEN MANOKWARI"
+ },
+ {
+  "provinsi": "PAPUA BARAT",
+  "kabupaten": "KABUPATEN SORONG SELATAN"
+ },
+ {
+  "provinsi": "PAPUA BARAT",
+  "kabupaten": "KABUPATEN SORONG"
+ },
+ {
+  "provinsi": "PAPUA BARAT",
+  "kabupaten": "KABUPATEN RAJA AMPAT"
+ },
+ {
+  "provinsi": "PAPUA BARAT",
+  "kabupaten": "KABUPATEN TAMBRAUW"
+ },
+ {
+  "provinsi": "PAPUA BARAT",
+  "kabupaten": "KABUPATEN MAYBRAT"
+ },
+ {
+  "provinsi": "PAPUA BARAT",
+  "kabupaten": "KABUPATEN MANOKWARI SELATAN"
+ },
+ {
+  "provinsi": "PAPUA BARAT",
+  "kabupaten": "KABUPATEN PEGUNUNGAN ARFAK"
+ },
+ {
+  "provinsi": "PAPUA BARAT",
+  "kabupaten": "KOTA SORONG"
+ },
+ {
+  "provinsi": "PAPUA",
+  "kabupaten": "KABUPATEN MERAUKE"
+ },
+ {
+  "provinsi": "PAPUA",
+  "kabupaten": "KABUPATEN JAYAWIJAYA"
+ },
+ {
+  "provinsi": "PAPUA",
+  "kabupaten": "KABUPATEN JAYAPURA"
+ },
+ {
+  "provinsi": "PAPUA",
+  "kabupaten": "KABUPATEN NABIRE"
+ },
+ {
+  "provinsi": "PAPUA",
+  "kabupaten": "KABUPATEN KEPULAUAN YAPEN"
+ },
+ {
+  "provinsi": "PAPUA",
+  "kabupaten": "KABUPATEN BIAK NUMFOR"
+ },
+ {
+  "provinsi": "PAPUA",
+  "kabupaten": "KABUPATEN PANIAI"
+ },
+ {
+  "provinsi": "PAPUA",
+  "kabupaten": "KABUPATEN PUNCAK JAYA"
+ },
+ {
+  "provinsi": "PAPUA",
+  "kabupaten": "KABUPATEN MIMIKA"
+ },
+ {
+  "provinsi": "PAPUA",
+  "kabupaten": "KABUPATEN BOVEN DIGOEL"
+ },
+ {
+  "provinsi": "PAPUA",
+  "kabupaten": "KABUPATEN MAPPI"
+ },
+ {
+  "provinsi": "PAPUA",
+  "kabupaten": "KABUPATEN ASMAT"
+ },
+ {
+  "provinsi": "PAPUA",
+  "kabupaten": "KABUPATEN YAHUKIMO"
+ },
+ {
+  "provinsi": "PAPUA",
+  "kabupaten": "KABUPATEN PEGUNUNGAN BINTANG"
+ },
+ {
+  "provinsi": "PAPUA",
+  "kabupaten": "KABUPATEN TOLIKARA"
+ },
+ {
+  "provinsi": "PAPUA",
+  "kabupaten": "KABUPATEN SARMI"
+ },
+ {
+  "provinsi": "PAPUA",
+  "kabupaten": "KABUPATEN KEEROM"
+ },
+ {
+  "provinsi": "PAPUA",
+  "kabupaten": "KABUPATEN WAROPEN"
+ },
+ {
+  "provinsi": "PAPUA",
+  "kabupaten": "KABUPATEN SUPIORI"
+ },
+ {
+  "provinsi": "PAPUA",
+  "kabupaten": "KABUPATEN MAMBERAMO RAYA"
+ },
+ {
+  "provinsi": "PAPUA",
+  "kabupaten": "KABUPATEN NDUGA"
+ },
+ {
+  "provinsi": "PAPUA",
+  "kabupaten": "KABUPATEN LANNY JAYA"
+ },
+ {
+  "provinsi": "PAPUA",
+  "kabupaten": "KABUPATEN MAMBERAMO TENGAH"
+ },
+ {
+  "provinsi": "PAPUA",
+  "kabupaten": "KABUPATEN YALIMO"
+ },
+ {
+  "provinsi": "PAPUA",
+  "kabupaten": "KABUPATEN PUNCAK"
+ },
+ {
+  "provinsi": "PAPUA",
+  "kabupaten": "KABUPATEN DOGIYAI"
+ },
+ {
+  "provinsi": "PAPUA",
+  "kabupaten": "KABUPATEN INTAN JAYA"
+ },
+ {
+  "provinsi": "PAPUA",
+  "kabupaten": "KABUPATEN DEIYAI"
+ },
+ {
+  "provinsi": "PAPUA",
+  "kabupaten": "KOTA JAYAPURA"
+ }
+]

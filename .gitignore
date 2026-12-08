@@ -1,0 +1,12 @@
+# Ignore isi folder data saja, foldernya tetap dipertahankan
+data/pgsql/*
+!data/pgsql/.gitkeep
+data/raw/*
+!data/raw/.gitkeep
+data/rabbitmq/*
+!data/rabbitmq/.gitkeep
+
+.env
+app/benchmark_results/
+__pycache__/
+*.pyc

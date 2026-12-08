@@ -1,0 +1,164 @@
+services:
+  rabbitmq:
+    image: rabbitmq:4-management-alpine
+    container_name: rabbitmq
+    ports:
+      - "${RABBITMQ_AMPQ_PORT}:5672"
+      - "${RABBITMQ_WEB_PORT}:15672"
+    environment:
+      RABBITMQ_DEFAULT_USER: ${RABBITMQ_USERNAME}
+      RABBITMQ_DEFAULT_PASS: ${RABBITMQ_PASSWORD}
+    volumes:
+      - ./data/rabbitmq:/var/lib/rabbitmq
+    healthcheck:
+      test: ["CMD", "rabbitmq-diagnostics", "-q", "ping"]
+      interval: 10s
+      timeout: 5s
+      retries: 5
+
+  postgres:
+    image: postgres:15-alpine
+    container_name: postgres
+    ports:
+      - "${PGSQL_PORT}:5432"
+    environment:
+      POSTGRES_USER: ${PGSQL_USERNAME}
+      POSTGRES_PASSWORD: ${PGSQL_PASSWORD}
+      POSTGRES_DB: ${PGSQL_DATABASE}
+      TZ: UTC
+    volumes:
+      - ./data/pgsql:/var/lib/postgresql/data
+    healthcheck:
+      test: ["CMD-SHELL", "pg_isready -U ${PGSQL_USERNAME} -d ${PGSQL_DATABASE}"]
+      interval: 10s
+      timeout: 5s
+      retries: 5
+
+  # Producer: Flask API + Scheduler
+  etl_flask_api:
+    build: .
+    container_name: etl_flask_api
+    command: python -u main.py
+    ports:
+      - "8090:5000"
+    volumes:
+      - ./app:/app
+      - ./data/raw:/app/raw_data
+    env_file:
+      - .env
+    environment:
+      RABBITMQ_HOST: rabbitmq
+      PGSQL_HOST: postgres
+      POLL_MINUTES: 5
+      REPLAY_INTERVAL_SECONDS: 10
+    depends_on:
+      rabbitmq:
+        condition: service_healthy
+      postgres:
+        condition: service_healthy
+
+  # Worker per tahap pipeline (bisa di-scale dengan: docker compose up -d --scale worker_transform=2 ...)
+  worker_extract:
+    build: .
+    command: python -u worker.py
+    volumes:
+      - ./app:/app
+      - ./data/raw:/app/raw_data
+    env_file:
+      - .env
+    depends_on:
+      rabbitmq:
+        condition: service_healthy
+      postgres:
+        condition: service_healthy
+    environment:
+      RABBITMQ_HOST: rabbitmq
+      PGSQL_HOST: postgres
+      WORKER_ROLE: extract
+
+  worker_transform:
+    build: .
+    command: python -u worker.py
+    volumes:
+      - ./app:/app
+    env_file:
+      - .env
+    depends_on:
+      rabbitmq:
+        condition: service_healthy
+      postgres:
+        condition: service_healthy
+    environment:
+      RABBITMQ_HOST: rabbitmq
+      PGSQL_HOST: postgres
+      WORKER_ROLE: transform
+
+  worker_nlp:
+    build: .
+    command: python -u worker.py
+    volumes:
+      - ./app:/app
+    env_file:
+      - .env
+    depends_on:
+      rabbitmq:
+        condition: service_healthy
+      postgres:
+        condition: service_healthy
+    environment:
+      RABBITMQ_HOST: rabbitmq
+      PGSQL_HOST: postgres
+      WORKER_ROLE: nlp
+
+  worker_match:
+    build: .
+    command: python -u worker.py
+    container_name: worker_match
+    volumes:
+      - ./app:/app
+    env_file:
+      - .env
+    depends_on:
+      rabbitmq:
+        condition: service_healthy
+      postgres:
+        condition: service_healthy
+    environment:
+      RABBITMQ_HOST: rabbitmq
+      PGSQL_HOST: postgres
+      WORKER_ROLE: match
+      PREFETCH: 1
+
+  worker_load:
+    build: .
+    command: python -u worker.py
+    volumes:
+      - ./app:/app
+    env_file:
+      - .env
+    depends_on:
+      rabbitmq:
+        condition: service_healthy
+      postgres:
+        condition: service_healthy
+    environment:
+      RABBITMQ_HOST: rabbitmq
+      PGSQL_HOST: postgres
+      WORKER_ROLE: load
+
+  worker_archive:
+    build: .
+    command: python -u worker.py
+    volumes:
+      - ./app:/app
+    env_file:
+      - .env
+    depends_on:
+      rabbitmq:
+        condition: service_healthy
+      postgres:
+        condition: service_healthy
+    environment:
+      RABBITMQ_HOST: rabbitmq
+      PGSQL_HOST: postgres
+      WORKER_ROLE: archive

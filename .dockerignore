@@ -1,0 +1,12 @@
+.git
+.gitignore
+.env
+.env-example
+README.md
+data/
+**/__pycache__/
+**/*.pyc
+**/*.pyo
+app/benchmark_results/
+.vscode/
+.idea/

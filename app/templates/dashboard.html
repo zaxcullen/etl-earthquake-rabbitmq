@@ -1,0 +1,946 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>QuakeSync | Pusat Kendali ETL Gempa</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;500;600;700&display=swap" rel="stylesheet" />
+  <script src="https://cdn.jsdelivr.net/npm/chart.js@4.4.4/dist/chart.umd.min.js"></script>
+  <style>
+    /* ───────── Token ───────── */
+    :root {
+      /* Netral terang */
+      --page:   #eceff3;   /* latar halaman (abu terang) */
+      --white:  #ffffff;
+      --gray-50:  #f7f8fa;
+      --gray-100: #eef0f4;
+      --gray-200: #e1e5eb;
+      --gray-300: #d1d5db;
+      --gray-500: #6b7280;
+      --gray-600: #4b5563;
+      --ink:      #1f2937;
+
+      /* Palet biru #001936, khusus header tabel */
+      --head:      #001936;
+      --head-text: #e8f0fa;
+      --head-sub:  #8fc3f4;
+
+      /* Warna tombol dan status */
+      --blue:   #2563eb;  --blue-d:   #1d4ed8;
+      --green:  #16a34a;  --green-d:  #15803d;
+      --yellow: #facc15;  --yellow-d: #eab308;
+      --red:    #dc2626;  --red-d:    #b91c1c;
+      --indigo: #4f46e5;  --indigo-d: #4338ca;
+      --teal:   #0d9488;  --teal-d:   #0f766e;
+
+      --r-sm: 6px;
+      --r-md: 10px;
+      --font: "Poppins", system-ui, -apple-system, "Segoe UI", sans-serif;
+      --sidebar-w: 244px;
+    }
+
+    *, *::before, *::after { box-sizing: border-box; }
+    html { color-scheme: light; }
+    body {
+      margin: 0; background: var(--page); color: var(--ink);
+      font-family: var(--font); font-size: 13.5px; line-height: 1.55;
+      -webkit-font-smoothing: antialiased; font-variant-numeric: tabular-nums;
+    }
+    h1, h2, h3, p { margin: 0; }
+    button, select, input { font: inherit; color: inherit; }
+    button { cursor: pointer; }
+    .hidden { display: none !important; }
+    :focus-visible { outline: 2px solid var(--blue); outline-offset: 2px; }
+
+    /* ───────── Shell ───────── */
+    .shell { display: grid; grid-template-columns: var(--sidebar-w) 1fr; min-height: 100vh; }
+
+    .sidebar {
+      position: sticky; top: 0; height: 100vh;
+      background: var(--white); border-right: 1px solid var(--gray-200);
+      display: flex; flex-direction: column; padding: 22px 14px 18px;
+    }
+    .brand { padding: 0 8px 22px; }
+    .brand-name { font-weight: 700; font-size: 21px; letter-spacing: -0.01em; color: var(--ink); }
+    .brand-sub { color: var(--gray-500); font-size: 12px; margin-top: 1px; }
+
+    .nav { display: flex; flex-direction: column; gap: 3px; }
+    .nav-btn {
+      text-align: left; background: none; border: 0; padding: 9px 12px;
+      border-radius: var(--r-sm); color: var(--gray-600); font-weight: 500;
+      transition: background .15s, color .15s;
+    }
+    .nav-btn:hover { background: var(--gray-100); color: var(--ink); }
+    .nav-btn.is-active { background: var(--blue); color: #fff; }
+
+    .side-foot { margin-top: auto; display: flex; flex-direction: column; gap: 8px; padding: 0 4px; }
+    .side-note { color: var(--gray-500); font-size: 11.5px; padding: 0 4px 6px; }
+
+    /* ───────── Tombol ───────── */
+    .btn {
+      display: inline-flex; align-items: center; justify-content: center; gap: 8px;
+      padding: 8px 14px; border-radius: var(--r-sm); border: 1px solid var(--gray-300);
+      background: var(--white); color: var(--ink); font-weight: 500; font-size: 13px;
+      text-decoration: none; transition: background .15s, border-color .15s, filter .15s;
+    }
+    .btn:hover { background: var(--gray-100); }
+    .btn-block { width: 100%; }
+    .btn-blue   { background: var(--blue);   border-color: var(--blue);   color: #fff; }
+    .btn-blue:hover   { background: var(--blue-d);   border-color: var(--blue-d); }
+    .btn-green  { background: var(--green);  border-color: var(--green);  color: #fff; }
+    .btn-green:hover  { background: var(--green-d);  border-color: var(--green-d); }
+    .btn-yellow { background: var(--yellow); border-color: var(--yellow-d); color: #422006; }
+    .btn-yellow:hover { background: var(--yellow-d); }
+    .btn-red    { background: var(--red);    border-color: var(--red);    color: #fff; }
+    .btn-red:hover    { background: var(--red-d);    border-color: var(--red-d); }
+    .btn-indigo { background: var(--indigo); border-color: var(--indigo); color: #fff; }
+    .btn-indigo:hover { background: var(--indigo-d); border-color: var(--indigo-d); }
+    .btn-teal   { background: var(--teal);   border-color: var(--teal);   color: #fff; }
+    .btn-teal:hover   { background: var(--teal-d);   border-color: var(--teal-d); }
+
+    .live-dot { width: 8px; height: 8px; border-radius: 50%; background: var(--green); flex: none; }
+    .live-dot.on { animation: pulse 2s ease-in-out infinite; }
+    .live-dot.off { background: var(--gray-300); }
+    @keyframes pulse { 0%,100% { opacity: 1; } 50% { opacity: .35; } }
+
+    /* ───────── Konten ───────── */
+    .main { min-width: 0; padding: 0 32px 56px; }
+
+    .ribbon {
+      display: grid; grid-template-columns: repeat(6, minmax(0, 1fr));
+      background: var(--white); border-bottom: 1px solid var(--gray-200);
+      margin: 0 -32px; padding: 0 32px;
+    }
+    .stat { padding: 22px 18px 18px; border-left: 1px solid var(--gray-200); min-width: 0; }
+    .stat:first-child { border-left: 0; padding-left: 0; }
+    .stat-label { color: var(--gray-500); font-size: 12.5px; }
+    .stat-value { font-weight: 600; font-size: 28px; line-height: 1.2; letter-spacing: -0.02em; margin-top: 4px; color: var(--ink); }
+    .stat-note { color: var(--gray-500); font-size: 12px; margin-top: 2px; overflow-wrap: anywhere; }
+    .stat.is-key .stat-value { color: var(--blue); }
+
+    .panel-head { display: flex; flex-wrap: wrap; align-items: flex-end; justify-content: space-between; gap: 12px; padding: 28px 0 16px; }
+    .panel-title { font-weight: 600; font-size: 20px; letter-spacing: -0.01em; }
+    .panel-desc { color: var(--gray-500); margin-top: 2px; max-width: 64ch; }
+
+    .surface { background: var(--white); border: 1px solid var(--gray-200); border-radius: var(--r-md); }
+    .surface-pad { padding: 22px; }
+    .section-title { font-weight: 600; font-size: 15px; }
+    .section-desc { color: var(--gray-500); margin-top: 2px; font-size: 12.5px; }
+
+    /* ───────── Tabel (satu-satunya tempat palet #001936) ───────── */
+    .table-wrap { overflow-x: auto; }
+    .surface.table-wrap { overflow: hidden; overflow-x: auto; }
+    table { width: 100%; border-collapse: collapse; text-align: left; }
+    th {
+      padding: 12px 16px; font-weight: 500; font-size: 12.5px; white-space: nowrap;
+      background: var(--head); color: var(--head-text);
+    }
+    td { padding: 11px 16px; border-bottom: 1px solid var(--gray-200); vertical-align: top; }
+    tbody tr:last-child td { border-bottom: 0; }
+    tbody tr:hover td { background: var(--gray-50); }
+    .num { text-align: right; }
+    .empty { text-align: center; color: var(--gray-500); padding: 34px 16px !important; }
+    .err { text-align: center; color: var(--red); padding: 34px 16px !important; }
+    .sub { display: block; color: var(--gray-500); font-size: 12px; }
+    .strong { font-weight: 600; }
+    .mag { font-weight: 600; font-size: 14px; color: var(--ink); }
+
+    /* ───────── Chip, badge, level ───────── */
+    .chip {
+      display: inline-block; padding: 1px 9px; border-radius: 999px; font-size: 12px; font-weight: 500;
+      background: var(--gray-100); color: var(--gray-600); margin: 0 4px 4px 0;
+    }
+    .chip-src-bmkg  { background: #fef3c7; color: #92400e; }
+    .chip-src-usgs  { background: #dbeafe; color: #1e40af; }
+    .chip-src-gdacs { background: #fee2e2; color: #991b1b; }
+
+    .status { display: inline-flex; align-items: center; gap: 7px; font-size: 12.5px; font-weight: 500; }
+    .status::before { content: ""; width: 8px; height: 8px; border-radius: 50%; background: currentColor; }
+    .st-ok { color: var(--green); }
+    .st-warn { color: #b45309; }
+    .st-bad { color: var(--red); }
+    .st-idle { color: var(--gray-500); }
+
+    .level { display: inline-block; padding: 1px 10px; border-radius: 999px; font-size: 12px; font-weight: 600; }
+    .lv-red { background: #fee2e2; color: #991b1b; }
+    .lv-orange { background: #ffedd5; color: #9a3412; }
+    .lv-green { background: #dcfce7; color: #166534; }
+
+    /* ───────── Segmented ───────── */
+    .toolbar { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 12px; margin-bottom: 14px; }
+    .segmented { display: inline-flex; flex-wrap: wrap; gap: 6px; }
+    .seg-btn {
+      background: var(--white); border: 1px solid var(--gray-300); border-radius: var(--r-sm);
+      padding: 7px 14px; color: var(--gray-600); font-size: 13px; font-weight: 500;
+    }
+    .seg-btn:hover { background: var(--gray-100); }
+    .seg-btn.is-active { background: var(--green); border-color: var(--green); color: #fff; }
+    .check { display: inline-flex; align-items: center; gap: 8px; color: var(--gray-600); cursor: pointer; }
+    .check input { accent-color: var(--blue); width: 15px; height: 15px; }
+
+    /* ───────── Provisioning ───────── */
+    .two-col { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 20px; align-items: start; }
+    .dl { margin: 18px 0 0; border-top: 1px solid var(--gray-200); }
+    .dl-row { display: flex; justify-content: space-between; gap: 16px; padding: 10px 0; border-bottom: 1px solid var(--gray-200); }
+    .dl-row dt { color: var(--gray-500); }
+    .dl-row dd { margin: 0; font-weight: 600; text-align: right; }
+    .msg { margin-top: 16px; padding: 10px 12px; border-radius: var(--r-sm); background: var(--gray-50); border: 1px solid var(--gray-200); color: var(--gray-600); font-size: 12.5px; overflow-wrap: anywhere; }
+    .btn-row { display: flex; flex-wrap: wrap; gap: 8px; margin-top: 16px; }
+    .divider-block { margin-top: 20px; padding-top: 18px; border-top: 1px solid var(--gray-200); }
+    .group-label { color: var(--gray-500); font-size: 12.5px; margin-bottom: 8px; }
+
+    .job-grid { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 10px; margin-top: 16px; }
+    .job {
+      display: block; width: 100%; text-align: left; border-radius: var(--r-sm);
+      padding: 11px 14px; border: 1px solid transparent; transition: background .15s, filter .15s;
+    }
+    .job-title { display: block; font-weight: 600; }
+    .job-desc { display: block; font-size: 12px; margin-top: 1px; opacity: .85; }
+
+    select, input[type="text"] {
+      background: var(--white); border: 1px solid var(--gray-300); border-radius: var(--r-sm);
+      padding: 8px 10px; width: 100%;
+    }
+    .select-inline { width: auto; }
+    .field label { display: block; color: var(--gray-500); font-size: 12.5px; margin-bottom: 5px; }
+
+    pre.preview {
+      margin-top: 12px; max-height: 260px; overflow: auto; padding: 12px 14px;
+      background: var(--gray-50); border: 1px solid var(--gray-200); border-radius: var(--r-sm);
+      color: var(--ink); font-size: 12px; line-height: 1.55;
+      font-family: ui-monospace, "SFMono-Regular", Menlo, Consolas, monospace;
+    }
+
+    /* ───────── Benchmark & TF-IDF ───────── */
+    .form-grid { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 14px; margin-top: 18px; align-items: end; }
+    .chart-grid { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 20px; margin: 20px 0; }
+    .chart-box { position: relative; height: 260px; margin-top: 14px; }
+    .tfidf-grid { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 20px; }
+
+    /* ───────── Toast ───────── */
+    .toast {
+      position: fixed; right: 20px; bottom: 20px; z-index: 50; max-width: 420px;
+      padding: 12px 16px; border-radius: var(--r-md); background: var(--white); color: var(--ink);
+      border: 1px solid var(--gray-300); border-left: 4px solid var(--green);
+      box-shadow: 0 10px 28px rgba(15,23,42,.18);
+    }
+    .toast.ok { border-left-color: var(--green); }
+    .toast.bad { border-left-color: var(--red); }
+    .toast.show { animation: toast-in .2s ease-out; }
+    @keyframes toast-in { from { transform: translateY(8px); opacity: 0; } to { transform: none; opacity: 1; } }
+
+    /* ───────── Responsif ───────── */
+    @media (max-width: 1100px) {
+      .ribbon { grid-template-columns: repeat(3, minmax(0, 1fr)); }
+      .stat:nth-child(4) { border-left: 0; padding-left: 0; }
+      .stat:nth-child(n+4) { border-top: 1px solid var(--gray-200); }
+      .form-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+    }
+    @media (max-width: 900px) {
+      .shell { grid-template-columns: 1fr; }
+      .sidebar { position: static; height: auto; flex-direction: row; flex-wrap: wrap; align-items: center; gap: 10px; padding: 12px 16px; border-right: 0; border-bottom: 1px solid var(--gray-200); }
+      .brand { padding: 0 8px 0 0; }
+      .brand-sub, .side-note { display: none; }
+      .nav { flex-direction: row; flex-wrap: wrap; order: 3; width: 100%; }
+      .side-foot { margin-top: 0; flex-direction: row; flex-wrap: wrap; margin-left: auto; padding: 0; }
+      .btn-block { width: auto; }
+      .main { padding: 0 16px 40px; }
+      .ribbon { margin: 0 -16px; padding: 0 16px; }
+      .two-col, .chart-grid, .tfidf-grid { grid-template-columns: 1fr; }
+    }
+    @media (max-width: 560px) {
+      .ribbon { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+      .stat:nth-child(n) { border-left: 0; padding-left: 0; border-top: 1px solid var(--gray-200); }
+      .stat:nth-child(-n+2) { border-top: 0; }
+      .stat:nth-child(even) { border-left: 1px solid var(--gray-200); padding-left: 18px; }
+      .form-grid, .job-grid { grid-template-columns: 1fr; }
+    }
+    @media (prefers-reduced-motion: reduce) {
+      *, *::before, *::after { animation: none !important; transition: none !important; }
+    }
+  </style>
+</head>
+<body>
+  <div class="shell">
+    <!-- Sidebar -->
+    <aside class="sidebar">
+      <div class="brand">
+        <div class="brand-name">QuakeSync</div>
+        <div class="brand-sub">Pipeline ETL gempa</div>
+      </div>
+
+      <nav class="nav" aria-label="Navigasi utama">
+        <button class="nav-btn main-tab is-active" data-tab="queues" onclick="switchMainTab('queues')">Antrean RabbitMQ</button>
+        <button class="nav-btn main-tab" data-tab="provisioning" onclick="switchMainTab('provisioning')">Provisioning dan trigger</button>
+        <button class="nav-btn main-tab" data-tab="analytics" onclick="switchMainTab('analytics')">Analisis data dan NLP</button>
+        <button class="nav-btn main-tab" data-tab="benchmark" onclick="switchMainTab('benchmark')">Benchmark skenario A sampai D</button>
+      </nav>
+
+      <div class="side-foot">
+        <p class="side-note">Sumber: BMKG, USGS, GDACS. Penyimpanan: PostgreSQL.</p>
+        <button id="toggleAutoRefresh" class="btn btn-block" onclick="toggleAutoRefresh()">
+          <span id="liveDot" class="live-dot on"></span>
+          <span id="autoRefreshLabel">Auto-refresh 2,5 dtk</span>
+        </button>
+        <button class="btn btn-blue btn-block" onclick="refreshAll()">Muat ulang data</button>
+        <a class="btn btn-block" href="http://localhost:15672" target="_blank" rel="noopener">Buka RabbitMQ UI</a>
+      </div>
+    </aside>
+
+    <!-- Main -->
+    <main class="main">
+      <!-- Ringkasan -->
+      <section class="ribbon" aria-label="Ringkasan data">
+        <div class="stat">
+          <p class="stat-label">Catatan seismik</p>
+          <p id="kpiSeismic" class="stat-value">-</p>
+          <p id="kpiSeismicSub" class="stat-note">BMKG dan USGS</p>
+        </div>
+        <div class="stat is-key">
+          <p class="stat-label">Kejadian kanonik</p>
+          <p id="kpiEvents" class="stat-value">-</p>
+          <p id="kpiMatchedMulti" class="stat-note">Lintas sumber: -</p>
+        </div>
+        <div class="stat">
+          <p class="stat-label">Laporan dirasakan</p>
+          <p id="kpiFelt" class="stat-value">-</p>
+          <p class="stat-note">Skala MMI hasil NLP BMKG</p>
+        </div>
+        <div class="stat">
+          <p class="stat-label">Peringatan GDACS</p>
+          <p id="kpiAlerts" class="stat-value">-</p>
+          <p class="stat-note">Khusus gempa</p>
+        </div>
+        <div class="stat">
+          <p class="stat-label">Arsip mentah</p>
+          <p id="kpiArchive" class="stat-value">-</p>
+          <p class="stat-note">Payload JSONB</p>
+        </div>
+        <div class="stat">
+          <p class="stat-label">Throughput USGS</p>
+          <p id="kpiThroughput" class="stat-value">-</p>
+          <p id="kpiLatency" class="stat-note">P50 - | P95 -</p>
+        </div>
+      </section>
+
+      <!-- TAB: ANTREAN -->
+      <section id="tab-queues" class="main-panel">
+        <div class="panel-head">
+          <div>
+            <h2 class="panel-title">Antrean RabbitMQ</h2>
+            <p class="panel-desc">Status consumer, pesan siap, pesan belum di-ack, dan dead letter queue pada etl_topic_exchange.</p>
+          </div>
+          <button class="btn btn-red" onclick="purgeQueues()">Kosongkan semua antrean</button>
+        </div>
+
+        <div class="surface table-wrap">
+          <table>
+            <thead>
+              <tr>
+                <th>Antrean</th>
+                <th>Status</th>
+                <th class="num">Consumer</th>
+                <th class="num">Siap</th>
+                <th class="num">Belum di-ack</th>
+                <th class="num">Total</th>
+                <th class="num">Publish/dtk</th>
+                <th class="num">Deliver/dtk</th>
+              </tr>
+            </thead>
+            <tbody id="queuesTableBody">
+              <tr><td colspan="8" class="empty">Memuat antrean...</td></tr>
+            </tbody>
+          </table>
+        </div>
+      </section>
+
+      <!-- TAB: PROVISIONING -->
+      <section id="tab-provisioning" class="main-panel hidden">
+        <div class="panel-head">
+          <div>
+            <h2 class="panel-title">Provisioning dan trigger</h2>
+            <p class="panel-desc">Siapkan dataset dan infrastruktur, lalu jalankan job ekstraksi atau uji parser tanpa menulis ke database.</p>
+          </div>
+        </div>
+
+        <div class="two-col">
+          <div class="surface surface-pad">
+            <div style="display:flex;justify-content:space-between;gap:12px;align-items:flex-start">
+              <div>
+                <h3 class="section-title">Dataset dan infrastruktur</h3>
+                <p class="section-desc">Katalog USGS 2 tahun, GDACS, snapshot BMKG, dan kamus wilayah Indonesia.</p>
+              </div>
+              <span id="downloadBadge" class="status st-idle">idle</span>
+            </div>
+
+            <dl class="dl">
+              <div class="dl-row"><dt>Wilayah Indonesia (NLP)</dt><dd id="provRegions">-</dd></div>
+              <div class="dl-row"><dt>USGS 2 tahun (CSV / GeoJSON / XML)</dt><dd id="provUsgs">-</dd></div>
+              <div class="dl-row"><dt>GDACS 2 tahun (GeoJSON)</dt><dd id="provGdacs">-</dd></div>
+              <div class="dl-row"><dt>Snapshot BMKG</dt><dd id="provBmkg">-</dd></div>
+            </dl>
+
+            <p id="downloadMsg" class="msg">Status: siap</p>
+
+            <div class="btn-row">
+              <button class="btn btn-green" onclick="downloadDataset('all')">Unduh semua dataset</button>
+              <button class="btn" onclick="downloadDataset('regions')">Wilayah</button>
+              <button class="btn btn-yellow" onclick="downloadDataset('bmkg')">Snapshot BMKG</button>
+              <button class="btn btn-red" onclick="downloadDataset('gdacs')">GDACS 2 tahun</button>
+              <button class="btn btn-blue" onclick="downloadDataset('usgs')">USGS 2 tahun</button>
+            </div>
+
+            <div class="divider-block">
+              <p class="group-label">Database dan topologi</p>
+              <div class="btn-row" style="margin-top:0">
+                <button class="btn btn-blue" onclick="runAction('/api/provisioning/migrate', 'POST')">Jalankan migrasi DB dan topologi</button>
+                <button class="btn btn-red" onclick="confirmReset()">Reset DB dan kosongkan antrean</button>
+              </div>
+            </div>
+          </div>
+
+          <div class="surface surface-pad">
+            <h3 class="section-title">Trigger pipeline manual</h3>
+            <p class="section-desc">Kirim job ekstraksi langsung ke RabbitMQ.</p>
+
+            <div class="job-grid">
+              <button class="job btn-yellow" onclick="triggerJob('bmkg', 'poll')">
+                <span class="job-title">Poll BMKG</span>
+                <span class="job-desc">Autogempa, terkini, dan dirasakan (JSON/XML)</span>
+              </button>
+              <button class="job btn-blue" onclick="triggerJob('usgs', 'poll')">
+                <span class="job-title">Poll USGS</span>
+                <span class="job-desc">Gempa 1 jam terakhir (QuakeML)</span>
+              </button>
+              <button class="job btn-indigo" onclick="triggerJob('usgs', 'replay')">
+                <span class="job-title">Replay USGS 2 tahun</span>
+                <span class="job-desc">CSV bulan ganjil, GeoJSON bulan genap</span>
+              </button>
+              <button class="job btn-teal" onclick="triggerJob('usgs', 'api_full')">
+                <span class="job-title">Tarik USGS 2 tahun via API</span>
+                <span class="job-desc">GeoJSON langsung dari API USGS</span>
+              </button>
+              <button class="job btn-green" onclick="triggerJob('gdacs', 'poll')">
+                <span class="job-title">Poll GDACS</span>
+                <span class="job-desc">RSS XML global, disaring ke gempa Indonesia</span>
+              </button>
+              <button class="job btn-red" onclick="triggerJob('gdacs', 'replay')">
+                <span class="job-title">Replay GDACS 2 tahun</span>
+                <span class="job-desc">Baca gdacs_eq_2th.geojson lokal</span>
+              </button>
+            </div>
+
+            <div class="divider-block">
+              <p class="group-label">Pratinjau parser (dry run, tidak menulis ke database)</p>
+              <div class="btn-row" style="margin-top:0;align-items:center">
+                <select id="previewSource" class="select-inline" aria-label="Sumber data">
+                  <option value="bmkg">BMKG</option>
+                  <option value="usgs">USGS</option>
+                  <option value="gdacs">GDACS</option>
+                </select>
+                <select id="previewMode" class="select-inline" aria-label="Mode">
+                  <option value="poll">Mode poll</option>
+                  <option value="replay">Mode replay</option>
+                </select>
+                <button class="btn btn-blue" onclick="runPreview()">Lihat pratinjau</button>
+              </div>
+              <pre id="previewOutput" class="preview hidden"></pre>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- TAB: ANALISIS -->
+      <section id="tab-analytics" class="main-panel hidden">
+        <div class="panel-head">
+          <div>
+            <h2 class="panel-title">Analisis data dan NLP</h2>
+            <p class="panel-desc">Telusuri kejadian yang berhasil dicocokkan, hasil ekstraksi wilayah, laporan dirasakan, dan peringatan.</p>
+          </div>
+        </div>
+
+        <div class="toolbar">
+          <div class="segmented" role="tablist">
+            <button class="seg-btn sub-tab is-active" data-subtab="events" onclick="switchSubTab('events')">Kejadian cocok</button>
+            <button class="seg-btn sub-tab" data-subtab="seismic" onclick="switchSubTab('seismic')">Seismik dan NLP</button>
+            <button class="seg-btn sub-tab" data-subtab="felt" onclick="switchSubTab('felt')">Dirasakan (MMI)</button>
+            <button class="seg-btn sub-tab" data-subtab="alerts" onclick="switchSubTab('alerts')">Peringatan GDACS</button>
+            <button class="seg-btn sub-tab" data-subtab="tfidf" onclick="switchSubTab('tfidf')">TF-IDF</button>
+          </div>
+
+          <label id="multiSourceToggleWrap" class="check">
+            <input id="onlyMultiSource" type="checkbox" onchange="loadAnalytics()" />
+            Hanya kejadian yang cocok di 2 sumber atau lebih
+          </label>
+        </div>
+
+        <div id="sub-events" class="sub-panel surface table-wrap">
+          <table>
+            <thead><tr>
+              <th>Waktu (UTC)</th><th>Magnitudo</th><th>Koordinat</th><th>Jumlah sumber</th><th>Sumber dan skor kecocokan</th>
+            </tr></thead>
+            <tbody id="eventsTableBody"></tbody>
+          </table>
+        </div>
+
+        <div id="sub-seismic" class="sub-panel surface table-wrap hidden">
+          <table>
+            <thead><tr>
+              <th>Sumber</th><th>Waktu (UTC)</th><th>Magnitudo dan kedalaman</th><th>Wilayah (NLP)</th><th>Laut atau darat, tsunami</th><th>Kata kunci</th>
+            </tr></thead>
+            <tbody id="seismicTableBody"></tbody>
+          </table>
+        </div>
+
+        <div id="sub-felt" class="sub-panel surface table-wrap hidden">
+          <table>
+            <thead><tr>
+              <th>Wilayah terdampak</th><th>Skala MMI</th><th>Magnitudo</th><th>Waktu gempa</th><th>Source ID</th>
+            </tr></thead>
+            <tbody id="feltTableBody"></tbody>
+          </table>
+        </div>
+
+        <div id="sub-alerts" class="sub-panel surface table-wrap hidden">
+          <table>
+            <thead><tr>
+              <th>GDACS ID</th><th>Level dan dampak</th><th>Magnitudo</th><th>Waktu</th><th>Deskripsi</th>
+            </tr></thead>
+            <tbody id="alertsTableBody"></tbody>
+          </table>
+        </div>
+
+        <div id="sub-tfidf" class="sub-panel tfidf-grid hidden">
+          <div class="surface surface-pad">
+            <h3 class="section-title">Kata kunci lokasi berdasarkan TF-IDF</h3>
+            <div class="chart-box"><canvas id="tfidfChart"></canvas></div>
+          </div>
+          <div class="surface table-wrap">
+            <table>
+              <thead><tr><th>#</th><th>Kata</th><th class="num">Skor TF-IDF</th></tr></thead>
+              <tbody id="tfidfTableBody"></tbody>
+            </table>
+          </div>
+        </div>
+      </section>
+
+      <!-- TAB: BENCHMARK -->
+      <section id="tab-benchmark" class="main-panel hidden">
+        <div class="panel-head">
+          <div>
+            <h2 class="panel-title">Benchmark</h2>
+            <p class="panel-desc">Bandingkan eksekusi sekuensial (A) dengan RabbitMQ multi-worker (B sampai D). Untuk skenario C dan D, scale container worker lewat terminal lebih dulu, lalu jalankan mode RabbitMQ.</p>
+          </div>
+        </div>
+
+        <div class="surface surface-pad">
+          <div style="display:flex;justify-content:space-between;gap:12px;align-items:center">
+            <h3 class="section-title">Jalankan skenario</h3>
+            <span id="benchBadge" class="status st-idle">idle</span>
+          </div>
+
+          <div class="form-grid">
+            <div class="field">
+              <label for="benchMode">Mode eksekusi</label>
+              <select id="benchMode">
+                <option value="baseline">Baseline sekuensial (tanpa RabbitMQ)</option>
+                <option value="rabbitmq">Pipeline RabbitMQ (worker aktif)</option>
+              </select>
+            </div>
+            <div class="field">
+              <label for="benchLabel">Label skenario</label>
+              <input id="benchLabel" type="text" value="B_1worker" />
+            </div>
+            <div class="field">
+              <label for="benchDays">Batas hari replay</label>
+              <select id="benchDays">
+                <option value="30">30 hari (uji cepat)</option>
+                <option value="90">90 hari</option>
+                <option value="all">Semua (2 tahun)</option>
+              </select>
+            </div>
+            <div>
+              <button class="btn btn-green btn-block" style="padding:10px 14px" onclick="runBenchmark()">Jalankan benchmark</button>
+            </div>
+          </div>
+          <p id="benchMsg" class="msg">Status: siap</p>
+        </div>
+
+        <div class="chart-grid">
+          <div class="surface surface-pad">
+            <h3 class="section-title">Throughput (record per detik)</h3>
+            <div class="chart-box"><canvas id="benchThroughputChart"></canvas></div>
+          </div>
+          <div class="surface surface-pad">
+            <h3 class="section-title">Latensi P50 dan P95 (detik)</h3>
+            <div class="chart-box"><canvas id="benchLatencyChart"></canvas></div>
+          </div>
+        </div>
+
+        <div class="surface table-wrap">
+          <table>
+            <thead><tr>
+              <th>Skenario</th><th class="num">Record (N)</th><th class="num">Durasi (dtk)</th><th class="num">Throughput (rec/dtk)</th><th class="num">P50 (dtk)</th><th class="num">P95 (dtk)</th><th class="num">Wall (dtk)</th>
+            </tr></thead>
+            <tbody id="benchTableBody"></tbody>
+          </table>
+        </div>
+      </section>
+    </main>
+  </div>
+
+  <div id="toastBox" class="toast hidden" role="status" aria-live="polite"></div>
+
+  <script>
+    let autoRefresh = true;
+    let refreshTimer = null;
+    let toastTimer = null;
+    let activeMainTab = 'queues';
+    let activeSubTab = 'events';
+    let tfidfChart = null;
+    let benchThroughputChart = null;
+    let benchLatencyChart = null;
+
+    /* Warna chart */
+    const C = {
+      blue: '#2563eb', green: '#16a34a', yellow: '#facc15', text: '#1f2937', muted: '#6b7280', grid: 'rgba(107,114,128,0.18)'
+    };
+    Chart.defaults.color = C.muted;
+    Chart.defaults.font.family = '"Poppins", system-ui, sans-serif';
+    Chart.defaults.borderColor = C.grid;
+
+    /* ───────── Helper ───────── */
+    function esc(v) {
+      return String(v ?? '').replace(/[&<>"']/g, ch => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[ch]));
+    }
+    function fmtTime(t) { return esc((t || '').slice(0, 19).replace('T', ' ')); }
+    function fmtCoord(n) { return typeof n === 'number' ? n.toFixed(2) : '-'; }
+    function emptyRow(cols, text) { return `<tr><td colspan="${cols}" class="empty">${text}</td></tr>`; }
+
+    function setBadge(el, status) {
+      const s = String(status || 'idle').toLowerCase();
+      let cls = 'st-idle';
+      if (/(error|fail|gagal)/.test(s)) cls = 'st-bad';
+      else if (/(run|progress|start|process)/.test(s)) cls = 'st-warn';
+      else if (/(done|success|complete|selesai|ok)/.test(s)) cls = 'st-ok';
+      el.className = `status ${cls}`;
+      el.textContent = status || 'idle';
+    }
+
+    function showToast(msg, ok = true) {
+      const box = document.getElementById('toastBox');
+      box.textContent = msg;
+      box.className = `toast show ${ok ? 'ok' : 'bad'}`;
+      clearTimeout(toastTimer);
+      toastTimer = setTimeout(() => box.classList.add('hidden'), 4000);
+    }
+
+    async function apiJson(url, opts = {}) {
+      const res = await fetch(url, opts);
+      const data = await res.json();
+      if (!res.ok) throw new Error(data.detail || data.message || 'Permintaan gagal');
+      return data;
+    }
+
+    /* ───────── Navigasi ───────── */
+    function switchMainTab(tab) {
+      activeMainTab = tab;
+      document.querySelectorAll('.main-panel').forEach(el => el.classList.add('hidden'));
+      document.getElementById(`tab-${tab}`).classList.remove('hidden');
+      document.querySelectorAll('.main-tab').forEach(btn => btn.classList.toggle('is-active', btn.dataset.tab === tab));
+      refreshActiveTab();
+    }
+
+    function switchSubTab(sub) {
+      activeSubTab = sub;
+      document.querySelectorAll('.sub-panel').forEach(el => el.classList.add('hidden'));
+      document.getElementById(`sub-${sub}`).classList.remove('hidden');
+      document.querySelectorAll('.sub-tab').forEach(btn => btn.classList.toggle('is-active', btn.dataset.subtab === sub));
+      document.getElementById('multiSourceToggleWrap').classList.toggle('hidden', sub !== 'events');
+      loadAnalytics();
+    }
+
+    function toggleAutoRefresh() {
+      autoRefresh = !autoRefresh;
+      document.getElementById('autoRefreshLabel').textContent = autoRefresh ? 'Auto-refresh 2,5 dtk' : 'Auto-refresh dijeda';
+      document.getElementById('liveDot').className = `live-dot ${autoRefresh ? 'on' : 'off'}`;
+    }
+
+    /* ───────── Loader ───────── */
+    async function loadSummaryAndStatus() {
+      try {
+        const [prov, stats] = await Promise.all([
+          apiJson('/api/provisioning/status'),
+          apiJson('/api/stats'),
+        ]);
+        const t = prov.tables;
+        document.getElementById('kpiSeismic').textContent = t.seismic_records ?? 0;
+        const bySrc = (stats.seismic_by_source || []).map(s => `${String(s.source).toUpperCase()} ${s.total_records}`).join(', ');
+        document.getElementById('kpiSeismicSub').textContent = bySrc || 'Belum ada data';
+        document.getElementById('kpiEvents').textContent = t.events ?? 0;
+        const multi = (stats.matched_events || []).filter(m => m.n_sources >= 2).reduce((a, b) => a + b.total_events, 0);
+        document.getElementById('kpiMatchedMulti').textContent = `Lintas sumber: ${multi}`;
+        document.getElementById('kpiFelt').textContent = t.felt_reports ?? 0;
+        document.getElementById('kpiAlerts').textContent = t.alerts ?? 0;
+        document.getElementById('kpiArchive').textContent = t.raw_archive ?? 0;
+
+        const bm = stats.usgs_benchmark_metrics || {};
+        document.getElementById('kpiThroughput').textContent = `${bm.throughput ?? 0} rec/dtk`;
+        document.getElementById('kpiLatency').textContent = `P50 ${bm.latency_p50 ?? 0} dtk, P95 ${bm.latency_p95 ?? 0} dtk`;
+
+        const ds = prov.datasets;
+        document.getElementById('provRegions').textContent = `${ds.regions_count} kab/kota`;
+        document.getElementById('provUsgs').textContent = `${ds.usgs_total_files} berkas (${ds.usgs_files.csv} / ${ds.usgs_files.geojson} / ${ds.usgs_files.xml})`;
+        document.getElementById('provGdacs').textContent = ds.gdacs_exists ? `Tersedia (${ds.gdacs_size_kb} KB)` : 'Belum diunduh';
+        document.getElementById('provBmkg').textContent = `${ds.bmkg_snapshot_files} berkas`;
+
+        const dl = prov.download_task;
+        setBadge(document.getElementById('downloadBadge'), dl.status);
+        document.getElementById('downloadMsg').textContent = dl.message || '-';
+        const bt = prov.benchmark_task;
+        setBadge(document.getElementById('benchBadge'), bt.status);
+        document.getElementById('benchMsg').textContent = bt.message || '-';
+      } catch (e) {
+        console.error(e);
+      }
+    }
+
+    async function loadQueues() {
+      const tbody = document.getElementById('queuesTableBody');
+      try {
+        const rows = await apiJson('/api/queues/details');
+        if (!rows.length) {
+          tbody.innerHTML = emptyRow(8, 'Belum ada antrean yang dideklarasikan.');
+          return;
+        }
+        tbody.innerHTML = rows.map(q => {
+          const isDlq = q.name === 'queue_dead_letter';
+          const running = q.state === 'running';
+          const dlqAlert = isDlq && q.messages > 0;
+          return `<tr>
+            <td class="strong">${esc(q.name)}</td>
+            <td><span class="status ${running ? 'st-ok' : 'st-warn'}">${esc(q.state)}</span></td>
+            <td class="num">${esc(q.consumers)}</td>
+            <td class="num">${esc(q.messages_ready)}</td>
+            <td class="num">${esc(q.messages_unacknowledged)}</td>
+            <td class="num ${dlqAlert ? 'st-bad strong' : ''}">${esc(q.messages)}</td>
+            <td class="num" style="color:var(--gray-500)">${Number(q.publish_rate || 0).toFixed(1)}</td>
+            <td class="num" style="color:var(--gray-500)">${Number(q.deliver_rate || 0).toFixed(1)}</td>
+          </tr>`;
+        }).join('');
+      } catch (e) {
+        tbody.innerHTML = `<tr><td colspan="8" class="err">${esc(e.message)}</td></tr>`;
+      }
+    }
+
+    async function loadAnalytics() {
+      try {
+        if (activeSubTab === 'events') {
+          const minSrc = document.getElementById('onlyMultiSource').checked ? 2 : 1;
+          const rows = await apiJson(`/api/events?min_sources=${minSrc}&limit=25`);
+          document.getElementById('eventsTableBody').innerHTML = rows.length ? rows.map(r => `
+            <tr>
+              <td>${fmtTime(r.event_time)}</td>
+              <td><span class="mag">M${esc(r.magnitude ?? '-')}</span></td>
+              <td>${fmtCoord(r.latitude)}, ${fmtCoord(r.longitude)}</td>
+              <td>${esc(r.n_sources)} sumber</td>
+              <td>${(r.links || []).map(l =>
+                `<span class="chip chip-src-${esc(String(l.source).toLowerCase())}">${esc(String(l.source).toUpperCase())} (${esc(l.match_score)})</span>`
+              ).join('')}</td>
+            </tr>`).join('') : emptyRow(5, 'Belum ada kejadian yang cocok. Jalankan trigger BMKG atau USGS dari tab Provisioning.');
+        } else if (activeSubTab === 'seismic') {
+          const rows = await apiJson('/api/earthquakes?limit=25');
+          document.getElementById('seismicTableBody').innerHTML = rows.length ? rows.map(r => `
+            <tr>
+              <td><span class="chip chip-src-${esc(String(r.source).toLowerCase())}">${esc(String(r.source).toUpperCase())}</span></td>
+              <td>${fmtTime(r.event_time)}</td>
+              <td><span class="mag">M${esc(r.magnitude ?? '-')}</span><span class="sub">${esc(r.depth_km ?? '-')} km</span></td>
+              <td>${r.regency
+                ? `<span class="strong">${esc(r.regency)}</span><span class="sub">${esc(r.province || '')}</span>`
+                : `<span style="color:var(--gray-500)">${esc(r.place || '-')}</span>`}</td>
+              <td>${esc(r.sea_or_land || '-')}<span class="sub">${esc(r.tsunami_potential || '-')}</span></td>
+              <td>${(r.keywords || []).slice(0, 5).map(k => `<span class="chip">${esc(k)}</span>`).join('')}</td>
+            </tr>`).join('') : emptyRow(6, 'Belum ada data seismik.');
+        } else if (activeSubTab === 'felt') {
+          const rows = await apiJson('/api/felt?limit=25');
+          document.getElementById('feltTableBody').innerHTML = rows.length ? rows.map(r => `
+            <tr>
+              <td class="strong">${esc(r.region)}</td>
+              <td><span class="level lv-orange">MMI ${esc(r.mmi_min)}${r.mmi_max !== r.mmi_min ? '-' + esc(r.mmi_max) : ''}</span></td>
+              <td><span class="mag">M${esc(r.magnitude ?? '-')}</span></td>
+              <td>${fmtTime(r.event_time)}</td>
+              <td style="color:var(--gray-500)">${esc(r.source_id)}</td>
+            </tr>`).join('') : emptyRow(5, 'Belum ada laporan gempa dirasakan.');
+        } else if (activeSubTab === 'alerts') {
+          const rows = await apiJson('/api/alerts?limit=25');
+          document.getElementById('alertsTableBody').innerHTML = rows.length ? rows.map(r => {
+            const lvl = (r.alert_level || '').toLowerCase();
+            const cls = lvl === 'red' ? 'lv-red' : lvl === 'orange' ? 'lv-orange' : 'lv-green';
+            return `<tr>
+              <td>${esc(r.gdacs_id)}</td>
+              <td><span class="level ${cls}">${esc(r.alert_level || '-')}</span><span class="sub">${esc(r.impact_class || '-')}</span></td>
+              <td><span class="mag">M${esc(r.magnitude ?? '-')}</span></td>
+              <td>${fmtTime(r.event_time)}</td>
+              <td>${esc(r.description || '-')}</td>
+            </tr>`;
+          }).join('') : emptyRow(5, 'Belum ada peringatan GDACS.');
+        } else if (activeSubTab === 'tfidf') {
+          const rows = await apiJson('/api/nlp/tfidf?limit=15');
+          document.getElementById('tfidfTableBody').innerHTML = rows.length ? rows.map((r, i) => `
+            <tr>
+              <td style="color:var(--gray-500)">${i + 1}</td>
+              <td class="strong">${esc(r.term)}</td>
+              <td class="num" style="color:var(--blue);font-weight:600">${esc(r.tfidf_score)}</td>
+            </tr>`).join('') : emptyRow(3, 'Belum ada skor TF-IDF.');
+          if (tfidfChart) tfidfChart.destroy();
+          tfidfChart = new Chart(document.getElementById('tfidfChart'), {
+            type: 'bar',
+            data: {
+              labels: rows.map(r => r.term),
+              datasets: [{ label: 'TF-IDF', data: rows.map(r => r.tfidf_score), backgroundColor: C.green, borderRadius: 3 }]
+            },
+            options: {
+              indexAxis: 'y', responsive: true, maintainAspectRatio: false,
+              plugins: { legend: { display: false } },
+              scales: {
+                x: { ticks: { color: C.muted }, grid: { color: C.grid } },
+                y: { ticks: { color: C.text }, grid: { display: false } }
+              }
+            }
+          });
+        }
+      } catch (e) {
+        console.error(e);
+      }
+    }
+
+    async function loadBenchmark() {
+      try {
+        const rows = await apiJson('/api/benchmark/results');
+        document.getElementById('benchTableBody').innerHTML = rows.length ? rows.map(r => `
+          <tr>
+            <td class="strong">${esc(r.scenario)}</td>
+            <td class="num">${esc(r.n)}</td>
+            <td class="num">${esc(r.duration_sec)}</td>
+            <td class="num strong" style="color:var(--blue)">${esc(r.throughput)}</td>
+            <td class="num">${esc(r.latency_p50)}</td>
+            <td class="num">${esc(r.latency_p95)}</td>
+            <td class="num" style="color:var(--gray-500)">${esc(r.wall_sec)}</td>
+          </tr>`).join('') : emptyRow(7, 'Belum ada hasil benchmark. Jalankan skenario pertama di atas.');
+
+        if (rows.length) {
+          const labels = rows.map(r => r.scenario);
+          const axes = {
+            x: { ticks: { color: C.text }, grid: { display: false } },
+            y: { ticks: { color: C.muted }, grid: { color: C.grid }, beginAtZero: true }
+          };
+          if (benchThroughputChart) benchThroughputChart.destroy();
+          benchThroughputChart = new Chart(document.getElementById('benchThroughputChart'), {
+            type: 'bar',
+            data: { labels, datasets: [{ label: 'Throughput (rec/dtk)', data: rows.map(r => r.throughput), backgroundColor: C.blue, borderRadius: 3 }] },
+            options: { responsive: true, maintainAspectRatio: false, plugins: { legend: { display: false } }, scales: axes }
+          });
+          if (benchLatencyChart) benchLatencyChart.destroy();
+          benchLatencyChart = new Chart(document.getElementById('benchLatencyChart'), {
+            type: 'bar',
+            data: {
+              labels,
+              datasets: [
+                { label: 'P50 (dtk)', data: rows.map(r => r.latency_p50), backgroundColor: C.green, borderRadius: 3 },
+                { label: 'P95 (dtk)', data: rows.map(r => r.latency_p95), backgroundColor: C.yellow, borderRadius: 3 }
+              ]
+            },
+            options: { responsive: true, maintainAspectRatio: false, plugins: { legend: { labels: { color: C.text, boxWidth: 12 } } }, scales: axes }
+          });
+        }
+      } catch (e) {
+        console.error(e);
+      }
+    }
+
+    /* ───────── Aksi ───────── */
+    async function downloadDataset(target) {
+      try {
+        const res = await apiJson('/api/provisioning/download', {
+          method: 'POST', headers: { 'Content-Type': 'application/json' },
+          body: JSON.stringify({ target })
+        });
+        showToast(res.message);
+        loadSummaryAndStatus();
+      } catch (e) { showToast(e.message, false); }
+    }
+
+    async function runAction(url, method) {
+      try {
+        const res = await apiJson(url, { method });
+        showToast(res.message || 'Berhasil');
+        refreshAll();
+      } catch (e) { showToast(e.message, false); }
+    }
+
+    async function confirmReset() {
+      if (!confirm('Kosongkan seluruh tabel database dan semua antrean RabbitMQ?')) return;
+      await runAction('/api/provisioning/reset', 'POST');
+    }
+
+    async function purgeQueues() {
+      if (!confirm('Kosongkan semua pesan di antrean RabbitMQ?')) return;
+      await runAction('/api/queues/purge', 'POST');
+    }
+
+    async function triggerJob(source, mode) {
+      try {
+        const res = await apiJson(`/trigger/${source}?mode=${mode}`, { method: 'POST' });
+        showToast(`${source.toUpperCase()} (${mode}): ${res.status}, ${res.jobs_published ?? 'async'} job terkirim`);
+        refreshAll();
+      } catch (e) { showToast(e.message, false); }
+    }
+
+    async function runPreview() {
+      const source = document.getElementById('previewSource').value;
+      const mode = document.getElementById('previewMode').value;
+      const out = document.getElementById('previewOutput');
+      out.classList.remove('hidden');
+      out.textContent = 'Memuat pratinjau...';
+      try {
+        const res = await apiJson(`/api/preview/${source}?mode=${mode}&limit=5`);
+        out.textContent = JSON.stringify(res, null, 2);
+      } catch (e) {
+        out.textContent = `Gagal memuat pratinjau: ${e.message}`;
+      }
+    }
+
+    async function runBenchmark() {
+      const mode = document.getElementById('benchMode').value;
+      const label = document.getElementById('benchLabel').value || 'B_1worker';
+      const max_days = document.getElementById('benchDays').value;
+      try {
+        const res = await apiJson('/api/benchmark/run', {
+          method: 'POST', headers: { 'Content-Type': 'application/json' },
+          body: JSON.stringify({ mode, label, max_days })
+        });
+        showToast(res.message);
+        loadSummaryAndStatus();
+      } catch (e) { showToast(e.message, false); }
+    }
+
+    function refreshActiveTab() {
+      if (activeMainTab === 'queues') loadQueues();
+      else if (activeMainTab === 'analytics') loadAnalytics();
+      else if (activeMainTab === 'benchmark') loadBenchmark();
+    }
+
+    function refreshAll() {
+      loadSummaryAndStatus();
+      refreshActiveTab();
+    }
+
+    refreshAll();
+    refreshTimer = setInterval(() => {
+      if (autoRefresh) refreshAll();
+    }, 2500);
+  </script>
+</body>
+</html>
