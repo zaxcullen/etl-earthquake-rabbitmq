@@ -8,8 +8,12 @@ services:
     environment:
       RABBITMQ_DEFAULT_USER: ${RABBITMQ_USERNAME}
       RABBITMQ_DEFAULT_PASS: ${RABBITMQ_PASSWORD}
+      RABBITMQ_VM_MEMORY_HIGH_WATERMARK_RELATIVE: "0.6"
     volumes:
       - ./data/rabbitmq:/var/lib/rabbitmq
+    mem_limit: 768m
+    mem_reservation: 256m
+    restart: unless-stopped
     healthcheck:
       test: ["CMD", "rabbitmq-diagnostics", "-q", "ping"]
       interval: 10s
@@ -28,6 +32,9 @@ services:
       TZ: UTC
     volumes:
       - ./data/pgsql:/var/lib/postgresql/data
+    mem_limit: 896m
+    mem_reservation: 256m
+    restart: unless-stopped
     healthcheck:
       test: ["CMD-SHELL", "pg_isready -U ${PGSQL_USERNAME} -d ${PGSQL_DATABASE}"]
       interval: 10s
@@ -51,6 +58,9 @@ services:
       PGSQL_HOST: postgres
       POLL_MINUTES: 5
       REPLAY_INTERVAL_SECONDS: 10
+    mem_limit: 256m
+    mem_reservation: 96m
+    restart: unless-stopped
     depends_on:
       rabbitmq:
         condition: service_healthy
@@ -75,6 +85,9 @@ services:
       RABBITMQ_HOST: rabbitmq
       PGSQL_HOST: postgres
       WORKER_ROLE: extract
+    mem_limit: 192m
+    mem_reservation: 64m
+    restart: unless-stopped
 
   worker_transform:
     build: .
@@ -92,6 +105,9 @@ services:
       RABBITMQ_HOST: rabbitmq
       PGSQL_HOST: postgres
       WORKER_ROLE: transform
+    mem_limit: 256m
+    mem_reservation: 96m
+    restart: unless-stopped
 
   worker_nlp:
     build: .
@@ -109,11 +125,13 @@ services:
       RABBITMQ_HOST: rabbitmq
       PGSQL_HOST: postgres
       WORKER_ROLE: nlp
+    mem_limit: 512m
+    mem_reservation: 192m
+    restart: unless-stopped
 
   worker_match:
     build: .
     command: python -u worker.py
-    container_name: worker_match
     volumes:
       - ./app:/app
     env_file:
@@ -128,6 +146,9 @@ services:
       PGSQL_HOST: postgres
       WORKER_ROLE: match
       PREFETCH: 1
+    mem_limit: 256m
+    mem_reservation: 96m
+    restart: unless-stopped
 
   worker_load:
     build: .
@@ -145,6 +166,9 @@ services:
       RABBITMQ_HOST: rabbitmq
       PGSQL_HOST: postgres
       WORKER_ROLE: load
+    mem_limit: 192m
+    mem_reservation: 64m
+    restart: unless-stopped
 
   worker_archive:
     build: .
@@ -162,3 +186,6 @@ services:
       RABBITMQ_HOST: rabbitmq
       PGSQL_HOST: postgres
       WORKER_ROLE: archive
+    mem_limit: 128m
+    mem_reservation: 64m
+    restart: unless-stopped
